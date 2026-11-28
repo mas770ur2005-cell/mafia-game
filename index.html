@@ -71,8 +71,8 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 .tok.dead .nm{text-decoration:line-through;opacity:.6}
 .tok .nm{font-size:12.5px;font-weight:700;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 .tok .rl{font-size:10.5px;color:var(--mut);line-height:1.1}
-.tok .skull{position:absolute;top:22px;font-size:24px}
-.tok .bd{position:absolute;top:4px;right:6px;font-size:15px}
+.tok .skull{position:absolute;top:36px;width:62px;height:3px;border-radius:2px;background:var(--blood2);transform:rotate(-40deg)}
+.tok .bd{position:absolute;top:2px;right:2px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--gold);color:#2a1a02;max-width:70px;white-space:nowrap;overflow:hidden}
 .tok .bl{position:absolute;top:4px;left:6px;font-size:15px}
 .tok .off{position:absolute;top:48px;right:20px;width:11px;height:11px;border-radius:50%;background:#777;border:2px solid var(--bg1)}
 .tok .vc{position:absolute;top:2px;left:4px;min-width:24px;height:24px;border-radius:12px;background:var(--blood);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;padding:0 6px;box-shadow:0 2px 8px rgba(198,47,69,.5)}
@@ -94,7 +94,8 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 .front:before{content:'';position:absolute;inset:7px;border:1.5px solid rgba(160,110,30,.55);border-radius:12px;pointer-events:none}
 .front .team{font-size:12px;font-weight:900;padding:3px 14px;border-radius:99px;color:#fff;margin-top:4px}
 .front.m .team{background:#a81f35}.front.g .team{background:#2c8a58}
-.front .ico{font-size:76px;margin:14px 0 4px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.front .ico{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-family:'Amiri',serif;font-size:54px;line-height:1;margin:16px 0 8px;border:2px solid #b8893a;background:rgba(160,110,30,.08);box-shadow:inset 0 0 0 5px rgba(160,110,30,.12)}
+.front.m .ico{color:#a81f35}.front.g .ico{color:#2c8a58}
 .front .rn{font-family:'Amiri',serif;font-size:32px;line-height:1.2}
 .front .sb{font-size:13px;color:#7a5a30;margin-top:-2px}
 .front .ds{font-size:13px;line-height:1.6;margin-top:10px;color:#4a3826}
@@ -154,9 +155,9 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 <svg class="city" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="#05060d" d="M0 120V78h18V60h14v18h10V44h22v34h8V66h12V30l10-14 10 14v48h10V56h20v22h8V40h6V26h4v14h6v38h14V62h18v16h8V48l14-10 14 10v30h10V70h16V54h12v24h10V36h8l8-8 8 8v42h12V64h14v14h10V50h18v28h12V120z"/></svg></div>
 <div class="wrap" id="app"></div>
 <div class="tabs hidden" id="tabs">
-  <button id="tGame" class="on" onclick="setTab('game')">🃏 الطاولة</button>
-  <button id="tChat" onclick="setTab('chat')">💬 الدردشة <span id="unread"></span></button>
-  <button id="tLog" onclick="setTab('log')">📜 الأحداث</button>
+  <button id="tGame" class="on" onclick="setTab('game')">الطاولة</button>
+  <button id="tChat" onclick="setTab('chat')">الدردشة <span id="unread"></span></button>
+  <button id="tLog" onclick="setTab('log')">الأحداث</button>
 </div>
 <div id="ovRoot"></div>
 <div class="toast hidden" id="toast"></div>
@@ -199,14 +200,14 @@ const SFX={
 
 // ======================= الأدوار =======================
 const ROLES = {
-  boss:{n:'شيخ المافيا',i:'👑',t:'m',d:'إنت رأس المافيا. كل ليلة إنت الوحيد اللي بيقرّر مين ينغتال. خلّي وجهك بارد بالنهار.'},
-  silencer:{n:'مافيا التسكيت',i:'🤐',t:'m',d:'كل ليلة بتختار واحد يكون ممنوع من الحكي طول النهار الجاي — وبتقدر تسكّت حالك كمان.'},
-  mafia:{n:'مافيا',i:'🔪',t:'m',d:'إنت من المافيا. اكذب، شكّك، ودافع عن جماعتك. إذا مات الشيخ بتمسك إنت قرار الاغتيال.'},
-  mayor:{n:'شيخ الصالحين',sub:'العمدة',i:'🏛️',t:'g',d:'بالنهار بتقدر تكشف كرتك قدّام الكل وتضل باللعبة، وبعدها صوتك بيصير بـ3 أصوات. بس انتبه… المافيا رح تعرفك.'},
-  son:{n:'الولد الصالح',i:'😇',t:'g',d:'إذا طلعت من اللعبة بأي طريقة، بتسحب معك واحد إنت بتختاره. اختار صح!'},
-  medic:{n:'الإسعاف',i:'🚑',t:'g',d:'كل ليلة توقّع مين رح تغتاله المافيا. إذا صح توقعك، بتنقذ حياته.'},
-  sniper:{n:'القنّاص',i:'🎯',t:'g',d:'معك رصاصة وحدة باللعبة كلها، بتطلقها بالليل بالسر. إذا صابت مافيا بيطلع… وإذا صابت صالح بتطلعوا إنتو الاثنين.'},
-  citizen:{n:'مواطن صالح',i:'🙂',t:'g',d:'ما عندك قدرة خاصة، بس عقلك هو سلاحك. ركّز بالنقاش واكشف المافيا بالتصويت.'}
+  boss:{n:'شيخ المافيا',i:'ش',t:'m',d:'إنت رأس المافيا. كل ليلة إنت الوحيد اللي بيقرّر مين ينغتال. خلّي وجهك بارد بالنهار.'},
+  silencer:{n:'مافيا التسكيت',i:'ت',t:'m',d:'كل ليلة بتختار واحد يكون ممنوع من الحكي طول النهار الجاي — وبتقدر تسكّت حالك كمان.'},
+  mafia:{n:'مافيا',i:'م',t:'m',d:'إنت من المافيا. اكذب، شكّك، ودافع عن جماعتك. إذا مات الشيخ بتمسك إنت قرار الاغتيال.'},
+  mayor:{n:'شيخ الصالحين',sub:'العمدة',i:'ع',t:'g',d:'بالنهار بتقدر تكشف كرتك قدّام الكل وتضل باللعبة، وبعدها صوتك بيصير بـ3 أصوات. بس انتبه… المافيا رح تعرفك.'},
+  son:{n:'الولد الصالح',i:'و',t:'g',d:'إذا طلعت من اللعبة بأي طريقة، بتسحب معك واحد إنت بتختاره. اختار صح!'},
+  medic:{n:'الإسعاف',i:'إ',t:'g',d:'كل ليلة توقّع مين رح تغتاله المافيا. إذا صح توقعك، بتنقذ حياته.'},
+  sniper:{n:'القنّاص',i:'ق',t:'g',d:'معك رصاصة وحدة باللعبة كلها، بتطلقها بالليل بالسر. إذا صابت مافيا بيطلع… وإذا صابت صالح بتطلعوا إنتو الاثنين.'},
+  citizen:{n:'مواطن صالح',i:'ص',t:'g',d:'ما عندك قدرة خاصة، بس عقلك هو سلاحك. ركّز بالنقاش واكشف المافيا بالتصويت.'}
 };
 const isM = r => !!r && ROLES[r].t==='m';
 
@@ -222,7 +223,7 @@ function newState(code){
 const P = pid => H.players.find(p=>p.pid===pid);
 const live = () => H.players.filter(p=>p.alive && !p.spec);
 const autoMafia = n => n>=11 ? 3 : n>=7 ? 2 : 1;
-const roleTxt = p => H.settings.reveal ? ` — وكان <${ROLES[p.role].i} ${ROLES[p.role].n}>` : '';
+const roleTxt = p => H.settings.reveal ? ` — وكان <${ROLES[p.role].n}>` : '';
 function addLog(t){ H.log.unshift({t, r:H.round}); if(H.log.length>80) H.log.pop(); }
 function sysChat(t){ H.chat.push({ch:'all', sys:true, text:t, ts:Date.now(), g:H.gid, r:H.round}); if(H.chat.length>250) H.chat.splice(0,H.chat.length-250); }
 function announce(kind, title, lines){ H.annN++; H.ann={id:H.code+'-'+H.annN, kind, title, lines}; lines.forEach(l=>addLog(l)); }
@@ -235,7 +236,7 @@ function hostHandle(pid, m){
       const name = String(m.name||'لاعب').replace(/\s+/g,' ').trim().slice(0,18) || 'لاعب', g = m.g==='f'?'f':'m';
       if(me){ me.name=name; me.g=g; me.connected=true; }
       else { const spec = H.phase!=='lobby'; H.players.push({pid, name, g, alive:!spec, role:null, connected:true, spec});
-        sysChat(spec ? `${name} دخل يتفرّج 👀` : `${name} قعد على الطاولة 👋`); }
+        sysChat(spec ? `${name} دخل يتفرّج ` : `${name} قعد على الطاولة `); }
       break;
     }
     case 'leave': if(me){ me.connected=false; if(H.phase==='lobby' && pid!==H.host){ H.players=H.players.filter(p=>p.pid!==pid); sysChat(`${me.name} طلع من الغرفة`);} } break;
@@ -271,7 +272,7 @@ function hostHandle(pid, m){
     case 'reveal': {
       if(H.phase!=='day' || !me || me.role!=='mayor' || !me.alive || H.mayorRevealed) return;
       H.mayorRevealed=true; me.pub=true;
-      announce('reveal','🏛️ كشف الكرت!', [`${me.name} كشف كرته… هو <🏛️ شيخ الصالحين>! من هلأ صوته بـ3 أصوات`]);
+      announce('reveal','كشف الكرت!', [`${me.name} كشف كرته… هو <شيخ الصالحين>! من هلأ صوته بـ3 أصوات`]);
       break;
     }
     case 'revenge': {
@@ -279,7 +280,7 @@ function hostHandle(pid, m){
       const tg=P(m.target); if(!tg || !tg.alive || tg.spec) return;
       const next=H.revenge.next; H.revenge=null;
       kill(tg.pid,'revenge');
-      announce('death','😇 انتقام الولد الصالح', [`${me.name} سحب معه ${tg.name} برّا اللعبة${roleTxt(tg)}`]);
+      announce('death','انتقام الولد الصالح', [`${me.name} سحب معه ${tg.name} برّا اللعبة${roleTxt(tg)}`]);
       proceed(next);
       break;
     }
@@ -292,7 +293,7 @@ function hostHandle(pid, m){
       else if(H.phase==='night') endNight();
       else if(H.phase==='day' && H.stage==='talk') toVote();
       else if(H.phase==='day') endDay();
-      else if(H.phase==='revenge'){ const n=H.revenge.next; announce('info','😇',[`${P(H.revenge.pid).name} ما اختار حدا يسحبه`]); H.revenge=null; proceed(n); }
+      else if(H.phase==='revenge'){ const n=H.revenge.next; announce('info','انتقام الولد الصالح',[`${P(H.revenge.pid).name} ما اختار حدا يسحبه`]); H.revenge=null; proceed(n); }
       break;
     case 'lobby': if(pid!==H.host) return; backToLobby(); break;
     case 'addbot': {
@@ -328,25 +329,25 @@ function startGame(){
   Object.assign(H,{vh:[], nh:[], nfull:[], round:0, phase:'intro', log:[], votes:{}, silenced:null, mayorRevealed:false, revQ:[], revenge:null, winner:null, night:{}, stage:null});
   H.chat=H.chat.filter(c=>c.ch==='all').slice(-15);
   const nm=roles.filter(isM).length;
-  sysChat(`🃏 انسحبت الكروت — ${ps.length} لاعبين، بينهم ${nm} مافيا`);
-  announce('night','🌙 التغميض', ['انسحبت الكروت… كل واحد يشوف كرته بالسر','المافيا فتّحت عيونها وتعرّفت على بعضها 👀']);
+  sysChat(`انسحبت الكروت — ${ps.length} لاعبين، بينهم ${nm} مافيا`);
+  announce('night','التغميض', ['انسحبت الكروت… كل واحد يشوف كرته بالسر','المافيا فتّحت عيونها وتعرّفت على بعضها ']);
 }
 function startDay(first){
   H.phase='day'; H.votes={}; H.revenge=null;
-  if(first){ H.round=1; announce('day','☀️ طلع أول صبح', ['ما حدا مات… بس المافيا صارت تعرف بعضها','ابدأوا النقاش — مين شكله مش مريح؟']); }
-  sysChat(`☀️ اليوم ${H.round} — صحيت المدينة`);
+  if(first){ H.round=1; announce('day','طلع أول صبح', ['ما حدا مات… بس المافيا صارت تعرف بعضها','ابدأوا النقاش — مين شكله مش مريح؟']); }
+  sysChat(`اليوم ${H.round} — صحيت المدينة`);
   const t=+H.settings.talk||0;
   if(t>0){ H.stage='talk'; H.endAt=Date.now()+t*1000; } else toVote(true);
 }
 function toVote(silent){
   H.stage='vote'; H.votes={};
   const t=+H.settings.vote||0; H.endAt = t>0 ? Date.now()+t*1000 : 0;
-  if(!silent) sysChat('🗳️ خلص النقاش — صار وقت التصويت');
+  if(!silent) sysChat('خلص النقاش — صار وقت التصويت');
 }
 function startNight(){
   H.round++; H.phase='night'; H.stage=null; H.night={}; H.silenced=null; H.votes={};
   const nt=+H.settings.nightT||0; H.endAt = nt>0 ? Date.now()+nt*1000 : 0;
-  sysChat(`🌙 الليلة ${H.round} — المدينة نامت`);
+  sysChat(`الليلة ${H.round} — المدينة نامت`);
 }
 function nightDone(){
   const a=live(), k=killer();
@@ -373,36 +374,36 @@ function endNight(){
     sn.bullet=false; shotFired=true; const tg=P(N.shot);
     if(tg && tg.alive){
       rec.shot=tg.pid;
-      if(isM(tg.role)){ kill(tg.pid,'shot'); deaths++; lines.push(`🎯 انسمع صوت رصاصة بنص الليل… ${tg.name} انقنص${roleTxt(tg)}`); }
-      else { kill(tg.pid,'shot'); kill(sn.pid,'miss'); deaths+=2; lines.push(`🎯 انسمع صوت رصاصة… بس القنّاص غلط! طلع ${tg.name}${roleTxt(tg)}، وطلع معه القنّاص ${sn.name}`); }
+      if(isM(tg.role)){ kill(tg.pid,'shot'); deaths++; lines.push(`انسمع صوت رصاصة بنص الليل… ${tg.name} انقنص${roleTxt(tg)}`); }
+      else { kill(tg.pid,'shot'); kill(sn.pid,'miss'); deaths+=2; lines.push(`انسمع صوت رصاصة… بس القنّاص غلط! طلع ${tg.name}${roleTxt(tg)}، وطلع معه القنّاص ${sn.name}`); }
     }
   }
   // الاغتيال
   if(N.kill){
     const v=P(N.kill);
     if(v && v.alive){
-      if(N.save===N.kill){ rec.saved=full.saved=true; lines.push('🚑 المافيا حاولت تغتال حدا… بس الإسعاف وصل بالوقت وأنقذه!'); }
-      else { kill(v.pid,'kill'); rec.killed=v.pid; deaths++; lines.push(`💀 ${v.name} انغتال الليلة${roleTxt(v)}`); }
+      if(N.save===N.kill){ rec.saved=full.saved=true; lines.push('المافيا حاولت تغتال حدا… بس الإسعاف وصل بالوقت وأنقذه!'); }
+      else { kill(v.pid,'kill'); rec.killed=v.pid; deaths++; lines.push(`${v.name} انغتال الليلة${roleTxt(v)}`); }
     }
   } else lines.push('ليلة هادية… المافيا ما اغتالت حدا');
   // التسكيت
-  if(N.silence){ const s=P(N.silence); if(s && s.alive){ H.silenced=s.pid; rec.silenced=s.pid; lines.push(`🤐 ${s.name} مسكّت اليوم — ممنوع يحكي ولا كلمة`); } }
+  if(N.silence){ const s=P(N.silence); if(s && s.alive){ H.silenced=s.pid; rec.silenced=s.pid; lines.push(`${s.name} مسكّت اليوم — ممنوع يحكي ولا كلمة`); } }
   H.nh.push(rec); H.nfull.push(full);
-  announce(deaths? (shotFired?'shot':'death') : 'day', `☀️ صباح اليوم ${H.round}`, lines);
+  announce(deaths? (shotFired?'shot':'death') : 'day', `صباح اليوم ${H.round}`, lines);
   proceed('day');
 }
 function endDay(){
   const w = pid => (P(pid).role==='mayor' && H.mayorRevealed) ? 3 : 1;
   H.vh.push({r:H.round, votes:Object.assign({},H.votes)});
   const vb=Object.entries(H.votes).filter(([v,t])=>P(v)&&P(v).alive&&P(t)).map(([v,t])=>`${P(v).name} ← ${P(t).name}`);
-  if(vb.length) addLog('🗳️ مين صوّت على مين: '+vb.join(' · '));
+  if(vb.length) addLog('مين صوّت على مين: '+vb.join(' · '));
   const cnt={}; for(const [v,t] of Object.entries(H.votes)){ if(P(v)&&P(v).alive) cnt[t]=(cnt[t]||0)+w(v); }
   let max=0,tops=[]; for(const [k,v] of Object.entries(cnt)){ if(v>max){max=v;tops=[k]} else if(v===max) tops.push(k); }
   let lines;
-  if(!tops.length) lines=['🤷 ما حدا صوّت… ما حدا طلع'];
-  else if(tops.length>1) lines=[`⚖️ تعادل بالأصوات بين ${tops.map(t=>P(t).name).join(' و ')}… ما حدا طلع`];
-  else { const v=P(tops[0]); kill(v.pid,'vote'); lines=[`🗳️ الأغلبية حكمت… ${v.name} طلع من اللعبة بـ${max} ${max>2&&max<11?'أصوات':'صوت'}${roleTxt(v)}`]; }
-  announce(tops.length===1?'death':'info','🗳️ نتيجة التصويت', lines);
+  if(!tops.length) lines=['ما حدا صوّت… ما حدا طلع'];
+  else if(tops.length>1) lines=[`تعادل بالأصوات بين ${tops.map(t=>P(t).name).join(' و ')}… ما حدا طلع`];
+  else { const v=P(tops[0]); kill(v.pid,'vote'); lines=[`الأغلبية حكمت… ${v.name} طلع من اللعبة بـ${max} ${max>2&&max<11?'أصوات':'صوت'}${roleTxt(v)}`]; }
+  announce(tops.length===1?'death':'info','نتيجة التصويت', lines);
   proceed('night');
 }
 function proceed(next){
@@ -414,8 +415,8 @@ function proceed(next){
 }
 function finish(w){
   H.winner=w; H.phase='over'; H.stage=null; H.endAt=0;
-  announce(w==='town'?'win':'lose', w==='town'?'🎉 الصالحين فازوا!':'🔪 المافيا فازت!', [w==='town'?'المدينة نظفت… كل المافيا طلعوا':'المافيا سيطرت على المدينة… صار عددهم قد الصالحين']);
-  sysChat('🏁 انتهت اللعبة');
+  announce(w==='town'?'win':'lose', w==='town'?'الصالحين فازوا!':'المافيا فازت!', [w==='town'?'المدينة نظفت… كل المافيا طلعوا':'المافيا سيطرت على المدينة… صار عددهم قد الصالحين']);
+  sysChat('انتهت اللعبة');
 }
 function backToLobby(){
   Object.assign(H,{vh:[], nh:[], nfull:[], phase:'lobby', round:0, winner:null, votes:{}, night:{}, log:[], stage:null, endAt:0, silenced:null, mayorRevealed:false, revQ:[], revenge:null, ann:null});
@@ -433,17 +434,17 @@ function hostTimer(){
 // ---------- البوتات ----------
 // كل بوت بيلعب بالمعلومات المسموحة لدوره بس: التصويتات، الدردشة العامة، الكروت المكشوفة، ونتائج الليل.
 // المافيا بتعرف جماعتها، والإسعاف بيعرف مين أنقذ. ما في بوت بيشوف كروت حدا ثاني.
-const BOT_NAMES=['🤖 أبو سمير','🤖 أم خليل','🤖 الحج عرفات','🤖 سلمى','🤖 أبو العبد','🤖 رهف','🤖 حمودة','🤖 أبو صالح','🤖 تالا','🤖 الأستاذ فايز','🤖 جود','🤖 أبو رامي','🤖 ليان','🤖 كنان','🤖 أبو يوسف','🤖 ميرا','🤖 زياد','🤖 أبو حسن','🤖 نايا'];
+const BOT_NAMES=['أبو سمير','أم خليل','الحج عرفات','سلمى','أبو العبد','رهف','حمودة','أبو صالح','تالا','الأستاذ فايز','جود','أبو رامي','ليان','كنان','أبو يوسف','ميرا','زياد','أبو حسن','نايا'];
 const BM={}; let lastBotChat=0;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const hn=s=>{ let h=2166136261; for(const c of String(s)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return (h>>>0)/4294967296; };
 const lvlOf=b=>{ const o=window.__lvl; if(o) return o[isM(b.role)?'m':'g']; return +H.settings.botLvl||3; };
-const nmOf=pid=>{ const p=P(pid); return p? p.name.replace(/🤖\s*/,'') : ''; };
+const nmOf=pid=>{ const p=P(pid); return p? p.name : ''; };
 const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]??'');
 function argmax(obj, skip){ let k=null,v=-1e9; for(const [a,x] of Object.entries(obj)){ if(skip&&skip(a)) continue; if(x>v){v=x;k=a;} } return k; }
 
 // ---- قراءة الدردشة: مين بيتهم مين ومين بيدافع عن مين ----
-const NRM=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/🤖/g,'').toLowerCase();
+const NRM=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 const STRONG=['مش مرتاح','مش مريح','مش راكب','مش طبيعي','مو مريح','مش بري','زيادة عن اللزوم','اول القائمه','مش مصدق','ما برتاح','مش فاهم'].map(NRM);
 const DEFW=['بريء','بريئ','مش مافيا','مو مافيا','ما بظن','مستحيل','واثق','مرتاح','صالح','نظيف','معه حق','معها حق','مواطن','بصدق'].map(NRM);
 const ACCW=['شاك','شك','مافيا','كذاب','صوت','طلع','برا','مشبوه','مريب','بخبي','بيخبي','انتبهوا','ركز','مركز','نتفق','ضد','قاتل','عيني على','بيلف','غلط','متوتر','براهن','متناقض','دليل','بيتهم','رحت على','اخترت','بتلف','بتخبي','الموضوع','ما بيقول','ما بتقول','ضعيف','بيراوغ','بتراوغ','غريب','انكشف','فتري','اتهام','بتتهم','عامل حاله','عاملة حالها'].map(NRM);
@@ -521,7 +522,7 @@ function mafiaKill(b){
     const frame=evidence().filter(e=>e.f===p.pid&&e.k!=='def'&&e.r>=H.round-1&&P(e.t)&&!isM(P(e.t).role)).length;
     const t=th[p.pid];
     let s=(t>2.5?.8*t:.25*t) + .9*(-Math.max(-2,Math.min(3,pub[p.pid]||0))) + .6*Math.min(frame,3) + (p.pub?5:0) + (p.pid===rod?-1.5:0) + (hn('k'+b.pid+p.pid+H.round)-.5)*(lvl===3?1.4:2.4);
-    if(lastN&&lastN.saved&&lastF&&lastF.kill===p.pid) s-=2.5;   // الإسعاف غالباً رح يحميه كمان مرة
+    const fails=(H.nfull||[]).filter(f=>f.saved&&f.kill===p.pid).length; s-=3.5*fails;   // الإسعاف بيحميه، فبنغيّر الهدف
     if(s>bv){bv=s;best=p.pid;}
   }
   return best;
@@ -596,7 +597,7 @@ const FEM_NAMES=['سارة','مريم','فاطمة','نور','هبة','لمار'
 function isFem(p){ if(!p) return false; if(p.g) return p.g==='f'; const n=NRM(p.name).trim(); if(n.startsWith('ام ')) return true;
   if(p.bot) return FEM_BOTS.map(NRM).includes(n); return FEM_NAMES.includes(n.split(/\s+/)[0]); }
 const OPEN=['','','','','بصراحة','والله','يا جماعة','اسمعوا','بدون زعل','طيب','من الآخر','لا تزعلوا مني','شوفوا','خلّيني أحكيها','بس ركّزوا معي','اسمحولي',
-  'بيني وبينكم','عن جد','يا شباب','بالعقل','خلّينا نكون واضحين','بكل صراحة','أنا بحكيها وخلص','على ضميري','بدّي أقول إشي','حطّوها ببالكم','من أول اليوم وأنا بفكر','بلا لف ودوران','وحياة الله','اللي شايفه'];
+  'بيني وبينكم','عن جد','يا شباب','بالعقل','خلّينا نكون واضحين','بكل صراحة','على ضميري','بدّي أقول إشي','حطّوها ببالكم','من أول اليوم وأنا بفكر','اللي شايفه'];
 const ACCC=['أنا شاكك بـ{t}','{t} مش {g:t:مريحني|مريحتني}','حكي {t} مش راكب','عيني على {t}','{t} {g:t:بيلف ويدور|بتلف وبتدور}','{t} {g:t:شكله بيخبّي|شكلها بتخبّي} إشي',
   'أنا مش مرتاح لـ{t}','{t} {g:t:مشبوه|مشبوهة}','في إشي غلط بـ{t}','{t} {g:t:متوتر|متوترة} كثير اليوم','لو بدي أراهن براهن على {t}','ركّزوا على {t}','{t} مش {g:t:بريء|بريئة}',
   '{t} مافيا حسب رأيي','أنا حاطط {t} بأول القائمة','{t} {g:t:بيدافع عن حاله|بتدافع عن حالها} زيادة عن اللزوم','حكي {t} متناقض','كل ما حدا يسأل {t} {g:t:بيغيّر|بتغيّر} الموضوع',
@@ -611,7 +612,7 @@ const GR={
   agree:{o:['أنا مع {a} بهاي','كلام {a} مزبوط','زي ما {g:a:حكى|حكت} {a}','{a} {g:a:سبقني|سبقتني} فيها','بأيّد {a}','{a} {g:a:حكى|حكت} اللي بدي أحكيه','{a} {g:a:جاب|جابت} المفيد',
       'نقطة {a} مهمة','أنا وراك يا {a}','نفس رأي {a}','ما بختلف مع {a}','{a} {g:a:فهمها|فهمتها} صح'], c:ACCC,
     e:['','','وأنا رح أصوّت {g:t:عليه|عليها}','مش صدفة','كل الإشارات {g:t:عليه|عليها}','خلّونا نخلص']},
-  def:{o:['أنا صالح والله','أقسم بالله أنا مواطن','يا جماعة أنا معكم','استنوا شوي','هههه لا','بطّلوا','ولك شو هاد','أنا؟!','لحظة لحظة','والله العظيم أنا بريء','هاد ظلم','شو القصة؟','يا عمي أنا صالح','خلص بكفي'],
+  def:{o:['أنا صالح والله','أقسم بالله أنا مواطن','يا جماعة أنا معكم','استنوا شوي','لحظة لحظة','والله العظيم أنا بريء','هاد ظلم','شو القصة؟','هاد مش منطقي'],
     c:['ليش {a} {g:a:مركّز|مركّزة} عليّ','{a} {g:a:بيطلّع|بتطلّع} عليّ بدون دليل','{a} {g:a:بيحاول يبعد الشك عن حاله|بتحاول تبعد الشك عن حالها}','شو دليلك يا {a}',
       '{a} {g:a:مستعجل يطلّعني|مستعجلة تطلّعني}','غريب إنه {a} {g:a:بيتهمني|بتتهمني}','{a} {g:a:هو اللي لازم نشك فيه|هي اللي لازم نشك فيها}','{a} {g:a:بيفتري|بتفتري} عليّ',
       'اتهام {a} ما إله أساس','ليش {a} {g:a:بدّه يطلّعني|بدها تطلّعني}','{a} {g:a:بيلعب|بتلعب} لعبة المافيا معي','إذا {a} {g:a:مقتنع|مقتنعة} إني مافيا {g:a:يجيب|تجيب} دليل'],
@@ -627,20 +628,20 @@ const GR={
   killed:{o:['','يا ساتر','الله {g:v:يرحمه|يرحمها}','والله زعلت','مش طبيعي','يا خسارة','صباح مش حلو','يا حرام','صدمة'],
     c:['{v} {g:v:راح|راحت}','المافيا اختارت {v}','خسرنا {v}','{v} ما {g:v:لحق يكمّل|لحقت تكمّل}','{v} {g:v:انغدر|انغدرت}','{g:v:راح|راحت} علينا {v}'],
     e:['','أكيد {g:v:كان مضايقهم|كانت مضايقتهم}','خلّونا نشوف مين كان {g:v:ضده|ضدها}','شو كان آخر إشي {g:v:حكاه|حكته}؟','يعني {g:v:كان قريب|كانت قريبة} من الحقيقة','المافيا خايفة من إشي {g:v:عرفه|عرفته}']},
-  saved:{o:OPEN, c:['الإسعاف عمل شغله 👏','ما حدا مات الليلة','الحمد لله الكل بخير','الإسعاف الله يقوّيه','ليلة بدون دم','الإسعاف كان بالمكان الصح','المافيا فشلت الليلة 😏'],
+  saved:{o:OPEN, c:['الإسعاف عمل شغله ','ما حدا مات الليلة','الحمد لله الكل بخير','الإسعاف الله يقوّيه','ليلة بدون دم','الإسعاف كان بالمكان الصح','المافيا فشلت الليلة '],
     e:['','بس ما حدا يكشف حاله','ضل هيك يا إسعاف','هاي أول بشارة']},
-  shot:{o:['','يا ساتر','والله خفت','شو هاد'], c:['صوت الرصاصة صحّاني 😳','القنّاص اشتغل الليلة','في رصاصة انطلقت','القنّاص قرر يتحرك'], e:['','خلّونا نشوف شو بيطلع','الله يستر','إن شاء الله صاب صح']},
+  shot:{o:['','يا ساتر','انتبهوا'], c:['سمعنا صوت رصاصة بالليل','القنّاص اشتغل الليلة','في رصاصة انطلقت','القنّاص قرر يتحرك'], e:['','خلّونا نشوف شو بيطلع','الله يستر','إن شاء الله صاب صح']},
   silenced:{o:['','لاحظتوا؟','غريب'], c:['{s} {g:s:مسكّت|مسكّتة} اليوم','المافيا سكّتت {s}','{s} ممنوع {g:s:يحكي|تحكي} اليوم'],
     e:['أكيد {g:s:كان عنده|كان عندها} كلام مش عاجبهم','يعني {g:s:كلامه|كلامها} بيخوّفهم','المافيا خايفة {g:s:منه|منها}']},
-  mayor:{o:[''], c:['أنا شيخ الصالحين 🏛️ وصوتي بـ3','كشفت كرتي، أنا شيخ الصالحين 🏛️','الكرت مكشوف: شيخ الصالحين 🏛️'], e:['اسمعوا مني','صدقوني هلأ','خلّونا نشتغل صح']},
-  mKill:{o:[''], c:['الليلة على {t} 🔪','رأيي نخلص من {t}','خلّونا نغتال {t}','{t} لازم {g:t:يروح|تروح} الليلة','هدفنا {t}','{t} أول اسم بالقائمة'],
+  mayor:{o:[''], c:['أنا شيخ الصالحين وصوتي بـ3','كشفت كرتي، أنا شيخ الصالحين ','الكرت مكشوف: شيخ الصالحين '], e:['اسمعوا مني','صدقوني هلأ','خلّونا نشتغل صح']},
+  mKill:{o:[''], c:['الليلة على {t} ','رأيي نخلص من {t}','خلّونا نغتال {t}','{t} لازم {g:t:يروح|تروح} الليلة','هدفنا {t}','{t} أول اسم بالقائمة'],
     e:['','{g:t:كثير بيحكي|كثير بتحكي} علينا','قبل ما {g:t:يكشفنا|تكشفنا}','ما في وقت','{g:t:خطير|خطيرة} علينا']},
-  mOk:{o:[''], c:['ماشي، على {t} 👍','تمام، {t} الليلة','اتفقنا على {t}','ولا يهمك، {t}','على راسي، {t}'], e:['']},
+  mOk:{o:[''], c:['ماشي، على {t} ','تمام، {t} الليلة','اتفقنا على {t}','موافق، {t}'], e:['']},
   mSug:{o:[''], c:['شو رأيكم بـ{t}؟','أنا مع إنه نخلص من {t}','{t} {g:t:خطير|خطيرة} علينا','اقتراحي {t}'], e:['','{g:t:بيشك|بتشك} فينا كثير','{g:t:قرّب يكشفنا|قرّبت تكشفنا}']},
 };
 // الأسباب: t = المشكوك فيه، x = اللي طلع/انقتل
 const RS={
-  votedTown:['{g:t:صوّت|صوّتت} على {x} {g:x:وطلع صالح|وطلعت صالحة}','{g:t:كان|كانت} من اللي طلّعوا {x} {g:x:وطلع صالح|وطلعت صالحة}','امبارح {g:t:دفش|دفشت} على {x} {g:x:وطلع بريء|وطلعت بريئة}'],
+  votedTown:['{g:t:صوّت|صوّتت} على {x} {g:x:وطلع صالح|وطلعت صالحة}','{g:t:كان|كانت} من اللي طلّعوا {x} {g:x:وطلع صالح|وطلعت صالحة}','امبارح {g:t:ضغط|ضغطت} على {x} {g:x:وطلع بريء|وطلعت بريئة}'],
   accTown:['{g:t:كان يطلّع|كانت تطلّع} على {x} {g:x:وطلع صالح|وطلعت صالحة}','{g:t:ضل يتهم|ضلت تتهم} {x} لحد ما {g:x:طلع وطلع صالح|طلعت وطلعت صالحة}'],
   mayor:['{g:t:صوّت|صوّتت} ضد شيخ الصالحين!','حتى شيخ الصالحين ما سلم {g:t:منه|منها}','{g:t:وقف|وقفت} ضد شيخ الصالحين'],
   defMafia:['{g:t:كان يدافع|كانت تدافع} عن {x} {g:x:وطلع|وطلعت} مافيا','{g:t:ضل يحامي|ضلت تحامي} عن {x} {g:x:واتضح إنه|واتضح إنها} مافيا','{g:t:وقف|وقفت} مع {x} للآخر {g:x:وطلع|وطلعت} مافيا'],
@@ -843,7 +844,7 @@ function joinRoom(name, code){
   peer.on('open', ()=>connectHost(name));
   peer.on('error', e=>{
     if(e.type==='peer-unavailable'){ if(V) lostHost(); else { errMsg='ما في غرفة بهالكود، أو المضيف مسكّر الصفحة'; store.del('mafia_join'); renderHome(); } }
-    else if(!V){ errMsg='ما قدرت أتصل 😕 ('+e.type+')'; renderHome(); }
+    else if(!V){ errMsg='ما قدرت أتصل ('+e.type+')'; renderHome(); }
   });
   peer.on('disconnected', ()=>setTimeout(()=>{ try{ if(!peer.destroyed) peer.reconnect(); }catch(e){} },2000));
 }
@@ -884,25 +885,25 @@ function renderHome(){
   <div class="brand"><div class="t">مافيا</div><div class="s">ليلة في المدينة… مين فيكم المافيا؟</div></div>
   ${errMsg?`<div class="err">${esc(errMsg)}</div>`:''}
   <div class="card">
-    <h3>👤 اسمك على الطاولة</h3>
+    <h3>اسمك على الطاولة</h3>
     <input id="nm" maxlength="18" placeholder="اكتب اسمك" value="${esc(name)}">
-    <div class="seg" style="margin-bottom:10px">${[['m','🧑 شب'],['f','👩 صبية']].map(([k,l])=>`<button style="flex:1;padding:10px" class="${gender===k?'on':''}" onclick="setGender('${k}')">${l}</button>`).join('')}</div>
-    ${saved&&saved.code?`<button class="full" style="margin-bottom:8px" onclick="go('resume')">↩️ رجّع غرفتك <b dir="ltr">${esc(saved.code)}</b></button>`:''}
-    ${sj&&!url?`<button class="full" style="margin-bottom:8px" onclick="go('rejoin')">↩️ ارجع لغرفة <b dir="ltr">${esc(sj.code)}</b></button>`:''}
-    <button class="gold full" onclick="go('create')">🃏 افتح طاولة جديدة</button>
+    <div class="seg" style="margin-bottom:10px">${[['m','شب'],['f','صبية']].map(([k,l])=>`<button style="flex:1;padding:10px" class="${gender===k?'on':''}" onclick="setGender('${k}')">${l}</button>`).join('')}</div>
+    ${saved&&saved.code?`<button class="full" style="margin-bottom:8px" onclick="go('resume')">رجّع غرفتك <b dir="ltr">${esc(saved.code)}</b></button>`:''}
+    ${sj&&!url?`<button class="full" style="margin-bottom:8px" onclick="go('rejoin')">ارجع لغرفة <b dir="ltr">${esc(sj.code)}</b></button>`:''}
+    <button class="gold full" onclick="go('create')">افتح طاولة جديدة</button>
   </div>
   <div class="card">
-    <h3>🚪 ادخل طاولة صاحبك</h3>
+    <h3>ادخل طاولة صاحبك</h3>
     <input id="cd" maxlength="6" placeholder="كود الغرفة" style="direction:ltr;text-align:center;letter-spacing:6px;text-transform:uppercase;font-weight:800" value="${esc(url)}">
     <button class="full" id="joinBtn" onclick="go('join')">ادخل الغرفة</button>
   </div>
   <div class="card rules">
-    <h3>📖 القوانين</h3>
+    <h3>القوانين</h3>
     <p>بتنسحب الكروت عشوائي. <b>المافيا</b> بتعرف بعضها وبتغتال كل ليلة. <b>الصالحين</b> لازم يكشفوهم بالنقاش والتصويت.</p>
-    <p>👑 <b>شيخ المافيا</b> بيقرّر الاغتيال · 🤐 <b>مافيا التسكيت</b> بيسكّت واحد · 🔪 <b>مافيا</b></p>
-    <p>🏛️ <b>شيخ الصالحين</b> بيكشف كرته وصوته بـ3 · 😇 <b>الولد الصالح</b> بيسحب حدا معه · 🚑 <b>الإسعاف</b> بينقذ · 🎯 <b>القنّاص</b> رصاصة وحدة</p>
+    <p><b>شيخ المافيا</b> بيقرّر الاغتيال · <b>مافيا التسكيت</b> بيسكّت واحد · <b>مافيا</b></p>
+    <p><b>شيخ الصالحين</b> بيكشف كرته وصوته بـ3 · <b>الولد الصالح</b> بيسحب حدا معه · <b>الإسعاف</b> بينقذ · <b>القنّاص</b> رصاصة وحدة</p>
     <p>المافيا بتفوز لما يصير عددها قد الصالحين، والصالحين بيفوزوا لما يطلّعوا كل المافيا.</p>
-    <p class="mut">نصيحة: افتحوا مكالمة صوتية مع بعض وانتو بتلعبوا 🎙️ — وخلّي صفحة المضيف مفتوحة للآخر.</p>
+    <p class="mut">نصيحة: افتحوا مكالمة صوتية مع بعض وانتو بتلعبوا — وخلّي صفحة المضيف مفتوحة للآخر.</p>
   </div>`;
   errMsg='';
   if(url) setTimeout(()=>{ const b=$('#joinBtn'); b&&b.classList.add('gold'); },0);
@@ -910,7 +911,7 @@ function renderHome(){
 function setGender(g){ const n=$('#nm'), c=$('#cd'); if(n) store.set('mafia_name',n.value.trim()); const code=c?c.value:''; store.set('mafia_gender',g); renderHome(); if(code&&$('#cd')) $('#cd').value=code; }
 function go(kind){
   const name=($('#nm').value||'').trim();
-  if(!name){ errMsg='اكتب اسمك أول 🙂'; renderHome(); return; }
+  if(!name){ errMsg='اكتب اسمك أول '; renderHome(); return; }
   ac();
   if(kind==='create'){ store.del('mafia_host'); createRoom(name); }
   else if(kind==='resume') createRoom(name, store.get('mafia_host'));
@@ -954,10 +955,10 @@ function render(){
 }
 
 function topBar(){
-  const ph={intro:'🌙 التغميض',night:`🌙 الليلة ${V.round}`,day:`☀️ اليوم ${V.round}`,revenge:'😇 انتقام',over:'🏁 النهاية',lobby:'🃏 الانتظار'}[V.phase];
+  const ph={intro:'التغميض',night:`الليلة ${V.round}`,day:`اليوم ${V.round}`,revenge:'انتقام',over:'النهاية',lobby:'الانتظار'}[V.phase];
   return `<div class="top"><span class="pill" dir="ltr">#${esc(V.code)}</span><span class="pill">${ph}</span><span class="sp"></span>
-    <button class="ib" onclick="toggleSound()">${soundOn?'🔊':'🔇'}</button>
-    ${V.phase!=='lobby'&&!V.spec?`<button class="ib" onclick="cardOpen=!cardOpen;SFX.card();render()">🃏 كرتي</button>`:''}</div>`;
+    <button class="ib" onclick="toggleSound()">${soundOn?'الصوت':'بدون صوت'}</button>
+    ${V.phase!=='lobby'&&!V.spec?`<button class="ib" onclick="cardOpen=!cardOpen;SFX.card();render()">كرتي</button>`:''}</div>`;
 }
 function toggleSound(){ soundOn=!soundOn; store.set('mafia_sound',soundOn); render(); }
 
@@ -965,10 +966,10 @@ function roleCard(open, big){
   const r=V.myRole, R=r?ROLES[r]:null; if(!R) return '';
   const mates=isM(r)? V.players.filter(p=>isM(p.role)&&p.pid!==V.me) : [];
   return `<div class="flip ${open?'open':''}" onclick="cardOpen=!cardOpen;SFX.card();render()">
-    <div class="in"><div class="face back"><div class="emb">م</div><div class="hint">👆 اضغط لتقلب الكرت — خبّيه عن اللي جنبك</div></div>
+    <div class="in"><div class="face back"><div class="emb">م</div><div class="hint">اضغط لتقلب الكرت — خبّيه عن اللي جنبك</div></div>
     <div class="face front ${R.t}"><div class="team">${R.t==='m'?'المافيا':'الصالحين'}</div><div class="ico">${R.i}</div>
     <div class="rn">${R.n}</div>${R.sub?`<div class="sb">(${R.sub})</div>`:''}<div class="ds">${R.d}</div></div></div></div>
-    ${mates.length && open ? `<div class="mates mut">جماعتك: ${mates.map(p=>`<b>${ROLES[p.role].i} ${esc(p.name)}</b>`).join(' · ')}</div>`:''}`;
+    ${mates.length && open ? `<div class="mates mut">جماعتك: ${mates.map(p=>`<b>${esc(p.name)}</b> (${ROLES[p.role].n})`).join(' · ')}</div>`:''}`;
 }
 
 function token(p, o){
@@ -978,13 +979,13 @@ function token(p, o){
   const cls=['tok', dead?'dead':'', o.click?'sel':'', o.on?'on':'', o.dis?'dis':''].join(' ');
   return `<div class="${cls}" ${o.click&&!o.dis?`onclick="${o.click}"`:''}>
     <div class="av" style="background:${colorOf(p.pid)}">${esc(initial(p.name))}</div>
-    ${dead?'<div class="skull">💀</div>':''}
+    ${dead?'<div class="skull"></div>':''}
     ${!p.connected?'<div class="off"></div>':''}
-    ${V.silenced===p.pid&&!dead&&V.phase==='day'?'<div class="bd">🤐</div>':''}
-    ${p.pub&&!dead?`<div class="bd">${role?role.i:''}</div>`:''}
+    ${V.silenced===p.pid&&!dead&&V.phase==='day'?'<div class="bd">مسكّت</div>':''}
+    ${p.pub&&!dead?`<div class="bd">${role?role.n:''}</div>`:''}
     ${o.count?`<div class="vc">${o.count}</div>`:''}
     <div class="nm">${esc(p.name)}${p.pid===V.me?' (إنت)':''}</div>
-    ${showRole?`<div class="rl">${role.i} ${role.n}</div>`:''}
+    ${showRole?`<div class="rl">${role.n}</div>`:''}${p.bot&&!showRole?'<div class="rl">بوت</div>':''}
     ${o.tag?o.tag:''}
     ${o.who?`<div class="who">${esc(o.who)}</div>`:''}
   </div>`;
@@ -1001,36 +1002,36 @@ function renderLobby(){
   $('#app').innerHTML=`${topBar()}
   <div class="card" style="text-align:center">
     <div class="mut">كود الطاولة — ابعته لأصحابك</div><div class="code">${esc(V.code)}</div>
-    <div class="row"><button onclick="copyTxt('${esc(V.code)}')">📋 الكود</button><button onclick="copyTxt('${esc(link)}')">🔗 الرابط</button>
-    <a style="flex:1" href="https://wa.me/?text=${encodeURIComponent('تعال العب مافيا 🔪 '+link)}" target="_blank"><button class="full">واتساب</button></a></div>
+    <div class="row"><button onclick="copyTxt('${esc(V.code)}')">الكود</button><button onclick="copyTxt('${esc(link)}')">الرابط</button>
+    <a style="flex:1" href="https://wa.me/?text=${encodeURIComponent('تعال العب مافيا '+link)}" target="_blank"><button class="full">واتساب</button></a></div>
   </div>
-  <div class="card"><h3>🪑 على الطاولة <span class="r">${n} لاعب ${n<7?'· الأفضل 7 وأكثر':''}</span></h3>
-    <div class="table">${V.players.map(p=>token(p,{tag: p.pid===V.host?'<span class="mk g">👑 المضيف</span>': amHost?`<button class="ib" style="padding:2px 9px;font-size:12px" onclick="send({t:'kick',target:'${p.pid}'})">إزالة</button>`:''})).join('')}</div>
+  <div class="card"><h3>على الطاولة <span class="r">${n} لاعب ${n<7?'· الأفضل 7 وأكثر':''}</span></h3>
+    <div class="table">${V.players.map(p=>token(p,{tag: p.pid===V.host?'<span class="mk g">المضيف</span>': amHost?`<button class="ib" style="padding:2px 9px;font-size:12px" onclick="send({t:'kick',target:'${p.pid}'})">إزالة</button>`:''})).join('')}</div>
     ${n<4?`<p class="mut" style="text-align:center">لازم ${4-n} كمان على الأقل عشان تبلّشوا</p>`:''}
-    ${amHost?`<div class="row" style="margin-top:12px"><button onclick="send({t:'addbot'})">🤖 أضف لاعب وهمي</button>${V.players.some(p=>p.bot)?`<button onclick="send({t:'clearbots'})">شيل البوتات</button>`:''}</div>
+    ${amHost?`<div class="row" style="margin-top:12px"><button onclick="send({t:'addbot'})">أضف لاعب وهمي</button>${V.players.some(p=>p.bot)?`<button onclick="send({t:'clearbots'})">شيل البوتات</button>`:''}</div>
     <p class="mut" style="margin:8px 0 0;text-align:center">البوتات بتلعب لحالها: بتحلّل التصويتات والدردشة، بتتّهم وبتدافع عن حالها، والمافيا منهم بتنسّق معك بالدردشة السرية</p>`:''}
   </div>
-  <div class="card"><h3>🃏 الكروت ${n<4?'<span class="r">(لـ4 لاعبين)</span>':''}</h3>
-    <div class="dist">${Object.entries(cnt).map(([r,c])=>`<span class="${isM(r)?'m':''}">${ROLES[r].i} ${ROLES[r].n}${c>1?' ×'+c:''}</span>`).join('')}</div></div>
-  ${amHost?`<div class="card"><h3>⚙️ إعدادات المضيف</h3>
+  <div class="card"><h3>الكروت ${n<4?'<span class="r">(لـ4 لاعبين)</span>':''}</h3>
+    <div class="dist">${Object.entries(cnt).map(([r,c])=>`<span class="${isM(r)?'m':''}">${ROLES[r].n}${c>1?' ×'+c:''}</span>`).join('')}</div></div>
+  ${amHost?`<div class="card"><h3>إعدادات المضيف</h3>
     <div class="set"><div class="l">عدد المافيا<small>التلقائي حسب عدد اللاعبين</small></div>${seg('mafia',[[0,'تلقائي'],[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</div>
-    <div class="set"><div class="l">🤐 مافيا التسكيت</div>${sw('silencer')}</div>
-    <div class="set"><div class="l">🏛️ شيخ الصالحين (العمدة)</div>${sw('mayor')}</div>
-    <div class="set"><div class="l">😇 الولد الصالح</div>${sw('son')}</div>
-    <div class="set"><div class="l">🚑 الإسعاف</div>${sw('medic')}</div>
-    <div class="set"><div class="l">🎯 القنّاص</div>${sw('sniper')}</div>
+    <div class="set"><div class="l">مافيا التسكيت</div>${sw('silencer')}</div>
+    <div class="set"><div class="l">شيخ الصالحين (العمدة)</div>${sw('mayor')}</div>
+    <div class="set"><div class="l">الولد الصالح</div>${sw('son')}</div>
+    <div class="set"><div class="l">الإسعاف</div>${sw('medic')}</div>
+    <div class="set"><div class="l">القنّاص</div>${sw('sniper')}</div>
     <div class="set"><div class="l">كشف كرت اللي بيطلع</div>${sw('reveal')}</div>
-    <div class="set"><div class="l">⏱️ وقت النقاش</div>${seg('talk',[[0,'بدون'],[60,'١ د'],[120,'٢ د'],[180,'٣ د'],[300,'٥ د']])}</div>
-    <div class="set"><div class="l">⏱️ وقت التصويت</div>${seg('vote',[[0,'بدون'],[60,'١ د'],[90,'١.٥ د'],[120,'٢ د']])}</div>
-    <div class="set"><div class="l">🌙 وقت الليل<small>إذا خلص الوقت بتنحسم الليلة باللي اختاروا</small></div>${seg('nightT',[[0,'بدون'],[45,'٤٥ ث'],[60,'١ د'],[90,'١.٥ د']])}</div>
-    <div class="set"><div class="l">🤖 مستوى البوتات</div>${seg('botLvl',[[1,'سهل'],[2,'متوسط'],[3,'صعب']])}</div>
+    <div class="set"><div class="l">وقت النقاش</div>${seg('talk',[[0,'بدون'],[60,'١ د'],[120,'٢ د'],[180,'٣ د'],[300,'٥ د']])}</div>
+    <div class="set"><div class="l">وقت التصويت</div>${seg('vote',[[0,'بدون'],[60,'١ د'],[90,'١.٥ د'],[120,'٢ د']])}</div>
+    <div class="set"><div class="l">وقت الليل<small>إذا خلص الوقت بتنحسم الليلة باللي اختاروا</small></div>${seg('nightT',[[0,'بدون'],[45,'٤٥ ث'],[60,'١ د'],[90,'١.٥ د']])}</div>
+    <div class="set"><div class="l">مستوى البوتات</div>${seg('botLvl',[[1,'سهل'],[2,'متوسط'],[3,'صعب']])}</div>
   </div>
-  <button class="gold full" ${n<4?'disabled':''} onclick="send({t:'start'})">🎲 اسحبوا الكروت وابدأوا</button>`
-  :`<div class="card" style="text-align:center"><div style="font-size:34px">⏳</div>استنى المضيف يبلّش اللعبة…</div>`}
-  <button class="full" style="margin-top:10px" onclick="leaveAsk()">🚪 اطلع من الغرفة</button>`;
+  <button class="gold full" ${n<4?'disabled':''} onclick="send({t:'start'})">اسحبوا الكروت وابدأوا</button>`
+  :`<div class="card" style="text-align:center">استنى المضيف يبلّش اللعبة…</div>`}
+  <button class="full" style="margin-top:10px" onclick="leaveAsk()">اطلع من الغرفة</button>`;
 }
 function setS(s){ send({t:'settings',s}); }
-function copyTxt(t){ try{ navigator.clipboard.writeText(t).then(()=>toast('انسخ ✅'),()=>toast(t)); }catch(e){ toast(t); } }
+function copyTxt(t){ try{ navigator.clipboard.writeText(t).then(()=>toast('انسخ'),()=>toast(t)); }catch(e){ toast(t); } }
 function leaveAsk(){ if(V && V.phase!=='lobby' && V.phase!=='over' && !confirmLeave){ confirmLeave=true; toast('اضغط كمان مرة عشان تطلع'); setTimeout(()=>confirmLeave=false,3000); return; } leaveRoom(); }
 
 function heroHTML(){
@@ -1041,7 +1042,7 @@ function heroHTML(){
   else if(V.phase==='night'){ ttl='الليل'; st= V.pending?`المدينة نايمة… بانتظار ${V.pending} ${V.pending>1?'قرارات':'قرار'}`:'جاري الحسم…'; }
   else if(V.phase==='day'){ ttl= V.stage==='talk'?'وقت النقاش':'وقت التصويت'; st= V.stage==='talk'?'احكوا، شكّكوا، ودافعوا عن حالكم':(V.pending?`باقي ${V.pending} ما صوّتوا`:''); }
   else if(V.phase==='revenge'){ ttl='انتقام الولد الصالح'; st=`${nameOf(V.revenge)} بيختار مين يسحب معه…`; }
-  else if(V.phase==='over'){ ttl=V.winner==='town'?'فاز الصالحين 🎉':'فازت المافيا 🔪'; st='اللعبة خلصت'; }
+  else if(V.phase==='over'){ ttl=V.winner==='town'?'فاز الصالحين ':'فازت المافيا '; st='اللعبة خلصت'; }
   return `<div class="hero"><div class="ttl">${ttl}</div><div class="st">${esc(st)}</div>${timer}</div>`;
 }
 const fmt = ms => { const s=Math.ceil(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -1049,57 +1050,57 @@ const fmt = ms => { const s=Math.ceil(ms/1000); return Math.floor(s/60)+':'+Stri
 function renderGame(){
   const amHost=V.host===V.me, r=V.myRole, me=V.players.find(p=>p.pid===V.me);
   let main='';
-  if(V.spec){ main=`<div class="card" style="text-align:center">👀 إنت متفرّج بهاي الجولة — بتلعب الجولة الجاية</div>`; }
+  if(V.spec){ main=`<div class="card" style="text-align:center">إنت متفرّج بهاي الجولة — بتلعب الجولة الجاية</div>`; }
   else if(V.phase==='intro'){
     const mates=isM(r);
     main=`<div class="card">${roleCard(cardOpen)}
-      ${V.myReady?`<div class="note">✔ جاهز — استنى الباقي</div>`:`<button class="gold full" ${cardOpen?'':'disabled'} onclick="cardOpen=false;send({t:'ready'})">شفت كرتي ✔</button>`}
-      <div class="waitlist">${V.waiting.map(w=>`<span class="${w.ok?'ok':''}">${w.ok?'✔':'…'} ${esc(w.n)}</span>`).join('')}</div></div>`;
+      ${V.myReady?`<div class="note">جاهز، استنى الباقي</div>`:`<button class="gold full" ${cardOpen?'':'disabled'} onclick="cardOpen=false;send({t:'ready'})">شفت كرتي</button>`}
+      <div class="waitlist">${V.waiting.map(w=>`<span class="${w.ok?'ok':''}">${esc(w.n)}${w.ok?'':'…'}</span>`).join('')}</div></div>`;
   }
   else if(cardOpen){ main=`<div class="card">${roleCard(true)}</div>`; }
 
   let act='';
   if(!V.spec && V.phase==='night'){
-    if(!V.myAlive) act=`<div class="note">👻 إنت برّا اللعبة — بتتفرّج بس</div>`;
+    if(!V.myAlive) act=`<div class="note">إنت برّا اللعبة — بتتفرّج بس</div>`;
     else { const N=V.night||{}; const cards=[];
-      if(N.isKiller) cards.push(pickCard('kill','👑 مين بدك تغتال الليلة؟', N.kill, p=>!isM(p.role), 'القرار النهائي إلك. احكوا بدردشة المافيا 💬'));
-      else if(isM(r)) cards.push(`<div class="card" style="text-align:center"><div style="font-size:34px">🔪</div><b>${esc(N.killerName||'')}</b> هو اللي بيقرّر الاغتيال<br><span class="mut">${N.kill?`اختار: <b style="color:var(--blood2)">${esc(nameOf(N.kill))}</b>`:'لسا ما اختار'} — نسّقوا بدردشة المافيا</span></div>`);
-      if(r==='silencer') cards.push(pickCard('silence','🤐 مين بدك تسكّت بكرا؟', N.silence, p=>true, 'بتقدر تسكّت حالك كمان.'));
-      if(r==='medic') cards.push(pickCard('save','🚑 مين بدك تنقذ الليلة؟', N.save, p=>true, 'توقّع مين رح تغتاله المافيا. بتقدر تنقذ حالك.'));
-      if(r==='sniper'){ if(V.bullet) cards.push(pickCard('shot','🎯 بدك تطلق رصاصتك الليلة؟', N.shot, p=>p.pid!==V.me, 'رصاصة وحدة باللعبة كلها. إذا غلطت بتطلع إنت والي قنصته.', true)); else cards.push(`<div class="note">🎯 رصاصتك راحت… كمّل بعقلك</div>`); }
-      if(!cards.length) cards.push(`<div class="card" style="text-align:center"><div style="font-size:44px">😴</div><b>إنت نايم…</b><br><span class="mut">غمّض عيونك واستنى الصبح</span></div>`);
-      if(isM(r) && N.silence && r!=='silencer') cards.push(`<div class="note">🤐 التسكيت على: <b>${esc(nameOf(N.silence))}</b></div>`);
+      if(N.isKiller) cards.push(pickCard('kill','مين بدك تغتال الليلة؟', N.kill, p=>!isM(p.role), 'القرار النهائي إلك. احكوا بدردشة المافيا '));
+      else if(isM(r)) cards.push(`<div class="card" style="text-align:center"><b>${esc(N.killerName||'')}</b> هو اللي بيقرّر الاغتيال<br><span class="mut">${N.kill?`اختار: <b style="color:var(--blood2)">${esc(nameOf(N.kill))}</b>`:'لسا ما اختار'} — نسّقوا بدردشة المافيا</span></div>`);
+      if(r==='silencer') cards.push(pickCard('silence','مين بدك تسكّت بكرا؟', N.silence, p=>true, 'بتقدر تسكّت حالك كمان.'));
+      if(r==='medic') cards.push(pickCard('save','مين بدك تنقذ الليلة؟', N.save, p=>true, 'توقّع مين رح تغتاله المافيا. بتقدر تنقذ حالك.'));
+      if(r==='sniper'){ if(V.bullet) cards.push(pickCard('shot','بدك تطلق رصاصتك الليلة؟', N.shot, p=>p.pid!==V.me, 'رصاصة وحدة باللعبة كلها. إذا غلطت بتطلع إنت والي قنصته.', true)); else cards.push(`<div class="note">رصاصتك راحت… كمّل بعقلك</div>`); }
+      if(!cards.length) cards.push(`<div class="card" style="text-align:center"><b>إنت نايم…</b><br><span class="mut">غمّض عيونك واستنى الصبح</span></div>`);
+      if(isM(r) && N.silence && r!=='silencer') cards.push(`<div class="note">التسكيت على: <b>${esc(nameOf(N.silence))}</b></div>`);
       act=cards.join('');
     }
   }
   if(!V.spec && V.phase==='day'){
     if(V.stage==='talk'){
-      act = `${V.silenced===V.me?`<div class="note red">🤐 إنت مسكّت اليوم — ممنوع تحكي ولا كلمة (بس بتقدر تصوّت)</div>`:''}
-        ${!V.myAlive?`<div class="note">👻 إنت برّا اللعبة — ممنوع تحكي، تفرّج بس</div>`:''}
-        <div class="card"><h3>🪑 الطاولة</h3><div class="table">${seated().map(p=>token(p)).join('')}</div></div>`;
+      act = `${V.silenced===V.me?`<div class="note red">إنت مسكّت اليوم — ممنوع تحكي ولا كلمة (بس بتقدر تصوّت)</div>`:''}
+        ${!V.myAlive?`<div class="note">إنت برّا اللعبة — ممنوع تحكي، تفرّج بس</div>`:''}
+        <div class="card"><h3>الطاولة</h3><div class="table">${seated().map(p=>token(p)).join('')}</div></div>`;
     } else {
       const tally={}, who={}; const w=pid=>(roleOf(pid)==='mayor'&&V.mayorRevealed)?3:1;
       for(const [v,t] of Object.entries(V.votes)){ tally[t]=(tally[t]||0)+w(v); (who[t]=who[t]||[]).push(nameOf(v)+(w(v)>1?' (٣ أصوات)':'')); }
       const my=V.votes[V.me];
-      act=`<div class="card"><h3>🗳️ مين بتشك فيه؟ <span class="r">${V.myAlive?'بتقدر تغيّر صوتك':'إنت برّا اللعبة'}</span></h3>
+      act=`<div class="card"><h3>مين بتشك فيه؟ <span class="r">${V.myAlive?'بتقدر تغيّر صوتك':'إنت برّا اللعبة'}</span></h3>
         <div class="table">${living().map(p=>token(p,{click: V.myAlive&&p.pid!==V.me?`send({t:'vote',target:'${p.pid}'});SFX.vote()`:'', on:my===p.pid, count:tally[p.pid], who:(who[p.pid]||[]).join('، '), dis: V.myAlive&&p.pid===V.me})).join('')}</div></div>`;
     }
-    if(r==='mayor' && V.myAlive && !V.mayorRevealed) act+=`<button class="gold full" style="margin-bottom:12px" onclick="mayorAsk()">🏛️ اكشف كرتي قدّام الكل (صوتي يصير بـ3)</button>`;
+    if(r==='mayor' && V.myAlive && !V.mayorRevealed) act+=`<button class="gold full" style="margin-bottom:12px" onclick="mayorAsk()">اكشف كرتي قدّام الكل (صوتي يصير بـ3)</button>`;
   }
   if(!V.spec && V.phase==='revenge'){
-    if(V.revenge===V.me) act=pickCard('revenge','😇 طلعت… مين بدك تسحب معك؟', null, p=>p.pid!==V.me, 'اختار مين بتشك إنه مافيا — هو رح يطلع معك.');
-    else act=`<div class="card" style="text-align:center"><div style="font-size:44px">😇</div><b>${esc(nameOf(V.revenge))}</b> كان الولد الصالح!<br><span class="mut">هلأ بيختار مين يسحب معه…</span></div>`;
+    if(V.revenge===V.me) act=pickCard('revenge','طلعت… مين بدك تسحب معك؟', null, p=>p.pid!==V.me, 'اختار مين بتشك إنه مافيا — هو رح يطلع معك.');
+    else act=`<div class="card" style="text-align:center"><b>${esc(nameOf(V.revenge))}</b> كان الولد الصالح!<br><span class="mut">هلأ بيختار مين يسحب معه…</span></div>`;
   }
   if(V.phase==='over'){
-    const hist=(V.hist||[]).map(h=>{ const n=x=>x?esc(nameOf(x)):'—'; return `<div class="e"><div class="rd">الليلة ${h.r}</div>🔪 المافيا استهدفت <b>${n(h.kill)}</b>${h.saved?' — والإسعاف أنقذه 🚑':''}<br><span class="mut">🚑 الإسعاف حمى: ${n(h.save)} · 🤐 التسكيت: ${n(h.silence)}${h.shot?` · 🎯 القنّاص قنص: ${n(h.shot)}`:''}</span></div>`; }).join('');
-    act=`<div class="card"><h3>🎭 كروت الكل</h3><div class="table">${seated().map(p=>token(p,{tag: isM(p.role)?'<span class="mk">مافيا</span>':''})).join('')}</div></div>
-      ${hist?`<div class="card log"><h3>🌙 شو صار بالليالي</h3>${hist}</div>`:''}
-      ${amHost?`<button class="gold full" onclick="send({t:'lobby'})">🔁 جولة جديدة</button>`:`<div class="note">استنى المضيف يبلّش جولة جديدة</div>`}`;
+    const hist=(V.hist||[]).map(h=>{ const n=x=>x?esc(nameOf(x)):'—'; return `<div class="e"><div class="rd">الليلة ${h.r}</div>المافيا استهدفت <b>${n(h.kill)}</b>${h.saved?' — والإسعاف أنقذه ':''}<br><span class="mut">الإسعاف حمى: ${n(h.save)} · التسكيت: ${n(h.silence)}${h.shot?` · القنّاص قنص: ${n(h.shot)}`:''}</span></div>`; }).join('');
+    act=`<div class="card"><h3>كروت الكل</h3><div class="table">${seated().map(p=>token(p,{tag: isM(p.role)?'<span class="mk">مافيا</span>':''})).join('')}</div></div>
+      ${hist?`<div class="card log"><h3>شو صار بالليالي</h3>${hist}</div>`:''}
+      ${amHost?`<button class="gold full" onclick="send({t:'lobby'})">جولة جديدة</button>`:`<div class="note">استنى المضيف يبلّش جولة جديدة</div>`}`;
   }
-  const table = (V.phase==='night'||V.phase==='revenge') ? `<div class="card"><h3>🪑 الطاولة</h3><div class="table">${seated().map(p=>token(p)).join('')}</div></div>` : '';
-  const last = V.log.length && V.phase!=='intro' ? `<div class="card log"><h3>📜 آخر الأحداث <span class="r" onclick="setTab('log')" style="cursor:pointer">الكل ←</span></h3>${V.log.slice(0,3).map(l=>`<div class="e">${rich(l.t)}</div>`).join('')}</div>`:'';
-  const force = amHost && ['intro','night','day','revenge'].includes(V.phase) ? `<button class="full" style="margin-top:4px" onclick="send({t:'force'})">⏩ (المضيف) ${{intro:'ابدأ النهار',night:'احسم الليل بدون اللي ما خلّصوا',day:V.stage==='talk'?'خلّص النقاش وابدأ التصويت':'سكّر التصويت',revenge:'تخطّى الانتقام'}[V.phase]}</button>`:'';
-  $('#app').innerHTML = topBar()+heroHTML()+main+act+table+last+force+`<button class="full" style="margin-top:10px" onclick="leaveAsk()">🚪 اطلع</button>`;
+  const table = (V.phase==='night'||V.phase==='revenge') ? `<div class="card"><h3>الطاولة</h3><div class="table">${seated().map(p=>token(p)).join('')}</div></div>` : '';
+  const last = V.log.length && V.phase!=='intro' ? `<div class="card log"><h3>آخر الأحداث <span class="r" onclick="setTab('log')" style="cursor:pointer">الكل ←</span></h3>${V.log.slice(0,3).map(l=>`<div class="e">${rich(l.t)}</div>`).join('')}</div>`:'';
+  const force = amHost && ['intro','night','day','revenge'].includes(V.phase) ? `<button class="full" style="margin-top:4px" onclick="send({t:'force'})">(المضيف) ${{intro:'ابدأ النهار',night:'احسم الليل بدون اللي ما خلّصوا',day:V.stage==='talk'?'خلّص النقاش وابدأ التصويت':'سكّر التصويت',revenge:'تخطّى الانتقام'}[V.phase]}</button>`:'';
+  $('#app').innerHTML = topBar()+heroHTML()+main+act+table+last+force+`<button class="full" style="margin-top:10px" onclick="leaveAsk()">اطلع</button>`;
 }
 let mayorConfirm=false;
 function mayorAsk(){ if(!mayorConfirm){ mayorConfirm=true; toast('متأكد؟ المافيا رح تعرفك — اضغط كمان مرة'); setTimeout(()=>mayorConfirm=false,3000); return; } mayorConfirm=false; send({t:'reveal'}); }
@@ -1114,7 +1115,7 @@ function pickCard(kind, title, cur, filter, hint, allowNone){
     ${hint?`<p class="mut" style="margin:10px 0 0">${hint}</p>`:''}
     <div class="row" style="margin-top:10px">
       ${allowNone?`<button class="${cur==='none'?'gold':''}" onclick="sel=null;send({t:'act',kind:'shot',target:'none'})">مش الليلة</button>`:''}
-      <button class="${kind==='kill'||kind==='shot'||kind==='revenge'?'red':'gold'}" ${chosen?'':'disabled'} onclick="confirmPick()">${done?'✔ تم — بتقدر تغيّر':chosen?'تأكيد: '+esc(nameOf(chosen)):'اختار لاعب'}</button>
+      <button class="${kind==='kill'||kind==='shot'||kind==='revenge'?'red':'gold'}" ${chosen?'':'disabled'} onclick="confirmPick()">${done?'تم، بتقدر تغيّر':chosen?'تأكيد: '+esc(nameOf(chosen)):'اختار لاعب'}</button>
     </div></div>`;
 }
 function pick(kind,pid){ sel={kind,pid}; SFX.tick(); render(); }
@@ -1124,18 +1125,18 @@ function confirmPick(){ if(!sel) return; const s=sel; sel=null;
 
 let draft='';
 function chatItems(){ return V.chat.map(c=> c.sys?`<div class="msg sys">${esc(c.text)}</div>`:
-  `<div class="msg ${c.ch!=='all'?c.ch:''} ${c.from===V.me?'me':''}"><b>${esc(c.name)}${c.ch==='mafia'?' · 🔪 سري':c.ch==='dead'?' · 👻':''}</b>${esc(c.text)}</div>`).join('') || '<div class="msg sys">ما في رسايل لسا</div>'; }
+  `<div class="msg ${c.ch!=='all'?c.ch:''} ${c.from===V.me?'me':''}"><b>${esc(c.name)}${c.ch==='mafia'?' · سري':c.ch==='dead'?' · برّا اللعبة':''}</b>${esc(c.text)}</div>`).join('') || '<div class="msg sys">ما في رسايل لسا</div>'; }
 function renderChat(){
   let note='', canSend=true;
   const alive=V.myAlive, inGame=!['lobby','over'].includes(V.phase);
-  if(inGame && (!alive||V.spec)) note='👻 إنت برّا اللعبة — رسايلك بتوصل للي برّا بس';
-  else if(inGame && (V.phase==='night'||V.phase==='intro')){ if(isM(V.myRole)) note='🔪 دردشة سرية — المافيا بس بيشوفوها'; else { note='🤫 الليل… ممنوع الحكي'; canSend=false; } }
-  else if(V.phase==='day' && V.silenced===V.me){ note='🤐 إنت مسكّت اليوم'; canSend=false; }
+  if(inGame && (!alive||V.spec)) note='إنت برّا اللعبة — رسايلك بتوصل للي برّا بس';
+  else if(inGame && (V.phase==='night'||V.phase==='intro')){ if(isM(V.myRole)) note='دردشة سرية — المافيا بس بيشوفوها'; else { note='الليل… ممنوع الحكي'; canSend=false; } }
+  else if(V.phase==='day' && V.silenced===V.me){ note='إنت مسكّت اليوم'; canSend=false; }
   const box=$('#chatBox'), ci0=$('#ci');
   if(box && ci0 && ci0.disabled===!canSend && renderChat.note===note){ const atB=box.scrollHeight-box.scrollTop-box.clientHeight<60; box.innerHTML=chatItems(); if(atB) box.scrollTop=box.scrollHeight; return; }
   renderChat.note=note;
   $('#app').innerHTML=`${topBar()}<div class="card">
-    ${note?`<div class="note ${note.includes('🔪')||note.includes('🤐')?'red':''}">${note}</div>`:''}
+    ${note?`<div class="note ${note.includes('سرية')||note.includes('مسكّت')?'red':''}">${note}</div>`:''}
     <div class="chat" id="chatBox">${chatItems()}</div>
     <form class="chatbar" onsubmit="event.preventDefault();sendChat()"><input id="ci" maxlength="300" autocomplete="off" placeholder="${canSend?'اكتب رسالة…':'ممنوع الحكي هلأ'}" ${canSend?'':'disabled'}><button class="gold" style="flex:0 0 auto" ${canSend?'':'disabled'}>إرسال</button></form></div>`;
   const ci=$('#ci'); ci.value=draft; ci.oninput=()=>draft=ci.value;
@@ -1143,7 +1144,7 @@ function renderChat(){
 }
 function sendChat(){ const t=($('#ci').value||'').trim(); if(!t) return; draft=''; $('#ci').value=''; send({t:'chat',text:t}); }
 function renderLog(){
-  $('#app').innerHTML=`${topBar()}<div class="card log"><h3>📜 كل الأحداث</h3>${V.log.map(l=>`<div class="e"><div class="rd">${l.r?'الجولة '+l.r:'البداية'}</div>${rich(l.t)}</div>`).join('')||'<div class="mut">لسا ما صار إشي</div>'}</div>`;
+  $('#app').innerHTML=`${topBar()}<div class="card log"><h3>كل الأحداث</h3>${V.log.map(l=>`<div class="e"><div class="rd">${l.r?'الجولة '+l.r:'البداية'}</div>${rich(l.t)}</div>`).join('')||'<div class="mut">لسا ما صار إشي</div>'}</div>`;
 }
 setInterval(()=>{ const t=$('#tmr'); if(!t||!V||V.left==null) return; const left=Math.max(0,V.left-(Date.now()-recvAt)); t.textContent=fmt(left); t.classList.toggle('low',left<15000); if(left<=10000&&left>0&&Math.ceil(left/1000)!==setInterval.l){ setInterval.l=Math.ceil(left/1000); SFX.tick(); } },250);
 
