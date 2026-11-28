@@ -444,9 +444,9 @@ function argmax(obj, skip){ let k=null,v=-1e9; for(const [a,x] of Object.entries
 
 // ---- قراءة الدردشة: مين بيتهم مين ومين بيدافع عن مين ----
 const NRM=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/🤖/g,'').toLowerCase();
-const STRONG=['مش مرتاح','مش مريح','مش راكب','مش طبيعي','مو مريح'].map(NRM);
+const STRONG=['مش مرتاح','مش مريح','مش راكب','مش طبيعي','مو مريح','مش بريء','زيادة عن اللزوم','اول القائمه'].map(NRM);
 const DEFW=['بريء','بريئ','مش مافيا','مو مافيا','ما بظن','مستحيل','واثق','مرتاح','صالح','نظيف','معه حق','مواطن','بصدق'].map(NRM);
-const ACCW=['شاك','شك','مافيا','كذاب','صوت','طلع','برا','مشبوه','مريب','بخبي','بيخبي','انتبهوا','ركز','مركز','نتفق','ضد','قاتل'].map(NRM);
+const ACCW=['شاك','شك','مافيا','كذاب','صوت','طلع','برا','مشبوه','مريب','بخبي','بيخبي','انتبهوا','ركز','مركز','نتفق','ضد','قاتل','عيني على','بيلف','غلط','متوتر','براهن','متناقض','دليل','بيتهم','رحت على','اخترت'].map(NRM);
 const PC=new WeakMap();
 function mentions(c){
   if(PC.has(c)) return PC.get(c);
@@ -589,61 +589,75 @@ function mafiaVote(b){
 }
 const dayTarget=b=> isM(b.role) ? mafiaPlan(b) : townVote(b);
 
-// ---- الحكي ----
-const L={
-  first:['صباح الخير يا جماعة… خلّونا نبلّش ونسمع من الكل','أول يوم دايماً صعب، كل واحد يحكي شو حاسس','يلا يا جماعة، مين عنده إشي يحكيه؟','أنا لهلأ ما عندي حدا، بس رح أراقب مين بيحكي كثير'],
-  killed:['الله يرحمك يا {v} 💔','{v} انقتل… يعني كان مضايق المافيا','مش صدفة إنهم قتلوا {v}، خلّونا نشوف مين كان ضده','راح {v}… شو كان آخر إشي حكاه؟'],
-  saved:['الإسعاف عمل شغله 👏 الله يقوّيه','ما حدا مات الليلة، الحمد لله','حلو، الإسعاف أنقذ حدا… بس ما حدا يكشف حاله'],
-  shot:['صوت الرصاصة صحّاني 😳','القنّاص اشتغل الليلة… خلّونا نشوف شو بيطلع'],
-  silenced:['{s} مسكّت اليوم، أكيد كان عنده كلام مش عاجب المافيا'],
-  acc:['أنا شاكك بـ{t}، {r}','{t} مش مريحني، {r}','انتبهوا على {t}، {r}'],
-  bare:['{t} مش مريحني بصراحة','حاسس {t} بيخبّي إشي','حكي {t} مش راكب','أنا رح أركّز على {t} اليوم','{t} شكله مافيا، لاحظتوا كيف بيلف ويدور؟'],
-  def:['أنا صالح والله، ليش {a} مركّز عليّ','أنا مواطن عادي، و{a} شكله بيحاول يبعد الشك عن حاله 🤨','لو أنا مافيا كان {a} ما ضل لهلأ 😂','يا جماعة انتبهوا، {a} بيطلّع عليّ بدون أي دليل'],
-  trust:['{t} أنا مرتاحله، حكيه منطقي','ما بظن {t} مافيا، خلّونا نركّز على غيره'],
-  vote:['أنا صوّتت على {t}','خلّونا نتفق على {t} عشان ما يصير تعادل','آسف بس أنا مش مرتاحلك يا {t}','صوتي على {t}، وإذا طلع صالح حاسبوني'],
-  answer:['بصراحة أنا شاكك بـ{t}','لهلأ ما عندي إشي أكيد، بس {t} مش مريحني','أنا مع إنه {t} يطلع'],
-  mayor:['أنا شيخ الصالحين 🏛️ وصوتي بـ3، اسمعوا مني','كشفت كرتي عشان تصدقوني… أنا صالح'],
-  mKill:['الليلة على {t} 🔪','رأيي نخلص من {t}، كثير بيحكي علينا','خلّونا نغتال {t} قبل ما يكشفنا'],
-  mOk:['ماشي، على {t} 👍','تمام، {t} الليلة'],
-  agree:['معك حق، {t} مش مريحني كمان','أنا مع {a} بهاي، {t} مشبوه','كلام {a} منطقي… {t} لازم يطلع'],
-  mSug:['شو رأيكم بـ{t}؟ بيشكّ فينا كثير','أنا مع إنه نخلص من {t}'],
+// ---- الحكي: كل جملة بتنبني من قطع (بداية · قلب · سبب · خاتمة)، وما في جملة بتتكرر باللعبة ----
+const OPEN=['','','','بصراحة','والله','يا جماعة','اسمعوا','بدون زعل','طيب','من الآخر','لا تزعلوا مني','شوفوا','خلّيني أحكيها','بس ركّزوا معي','اسمحولي'];
+const ACCC=['أنا شاكك بـ{t}','{t} مش مريحني','حكي {t} مش راكب','عيني على {t}','{t} بيلف ويدور','{t} شكله بيخبّي إشي','أنا مش مرتاح لـ{t}','{t} مشبوه','في إشي غلط بـ{t}',
+  '{t} متوتر كثير اليوم','لو بدي أراهن براهن على {t}','ركّزوا على {t}','{t} مش بريء','{t} مافيا حسب رأيي','أنا حاطط {t} بأول القائمة','{t} بيدافع عن حاله زيادة عن اللزوم','حكي {t} متناقض'];
+const GR={
+  acc:{o:OPEN, c:ACCC, e:['','','شو رأيكم؟','فكروا فيها','خلّونا نسمع منه','وأنا رح أصوّت عليه','وإذا غلطان حاسبوني','هاد رأيي','ولا أنا غلطان؟']},
+  answer:{o:['بصراحة','لهلأ مش متأكد بس','سؤال حلو','إذا بدك رأيي','بدك الصراحة؟'], c:ACCC, e:['','هاد اللي شايفه','بس ممكن أغيّر رأيي']},
+  agree:{o:['أنا مع {a} بهاي','كلام {a} مزبوط','زي ما حكى {a}','{a} سبقني فيها','بأيّد {a}','{a} حكى اللي بدي أحكيه'], c:ACCC, e:['','','وأنا رح أصوّت عليه','مش صدفة']},
+  def:{o:['أنا صالح والله','أقسم بالله أنا مواطن','يا جماعة أنا معكم','استنوا شوي','هههه لا','بطّلوا','ولك شو هاد','أنا؟!','لحظة لحظة'],
+    c:['ليش {a} مركّز عليّ','{a} بيطلّع عليّ بدون دليل','{a} بيحاول يبعد الشك عن حاله','شو دليلك يا {a}','{a} مستعجل يطلّعني','غريب إنه {a} بيتهمني','{a} هو اللي لازم نشك فيه'],
+    e:['','فكروا فيها','انتبهوا عليه','هاد اللي بيعمله المافيا بالزبط','بكرا بتشوفوا']},
+  trust:{o:OPEN, c:['{t} أنا مرتاحله','ما بظن {t} مافيا','{t} حكيه نظيف','أنا بصدّق {t}','أنا واثق بـ{t}','{t} معه حق'], e:['','خلّونا نركّز على غيره','على الأقل لهلأ','حسب ما شايف']},
+  vote:{o:['','',''], c:['صوتي على {t}','أنا صوّتت على {t}','خلّونا نتفق على {t}','آسف يا {t} بس مش مرتاحلك','رحت على {t}','اخترت {t}'], e:['','عشان ما يصير تعادل','وإذا طلع صالح حاسبوني','ما في غيره','خلصت']},
+  first:{o:OPEN, c:['خلّونا نبلّش','كل واحد يحكي شو حاسس','بدي أسمع من الكل','أنا رح أراقب مين بيحكي كثير','لهلأ ما عندي حدا','أول يوم دايماً صعب','ما حدا يستعجل بالاتهام'], e:['','وبعدين نقرر','عشان ما نظلم حدا','وبنشوف']},
+  killed:{o:['يا ساتر','الله يرحمه','والله زعلت','مش طبيعي','يا خسارة','صباح مش حلو',''], c:['{v} راح','المافيا اختارت {v}','خسرنا {v}','{v} ما لحق يكمّل'], e:['','أكيد كان مضايقهم','خلّونا نشوف مين كان ضده','شو كان آخر إشي حكاه؟','يعني كان قريب من الحقيقة']},
+  saved:{o:OPEN, c:['الإسعاف عمل شغله 👏','ما حدا مات الليلة','الحمد لله الكل بخير','الإسعاف الله يقوّيه','ليلة بدون دم'], e:['','بس ما حدا يكشف حاله','ضل هيك يا إسعاف']},
+  shot:{o:['','يا ساتر','والله خفت'], c:['صوت الرصاصة صحّاني 😳','القنّاص اشتغل الليلة','في رصاصة انطلقت'], e:['','خلّونا نشوف شو بيطلع','الله يستر']},
+  silenced:{o:['','لاحظتوا؟'], c:['{s} مسكّت اليوم','المافيا سكّتت {s}'], e:['أكيد كان عنده كلام مش عاجبهم','يعني كلامه بيخوّفهم']},
+  mayor:{o:[''], c:['أنا شيخ الصالحين 🏛️ وصوتي بـ3','كشفت كرتي، أنا شيخ الصالحين 🏛️'], e:['اسمعوا مني','صدقوني هلأ','خلّونا نشتغل صح']},
+  mKill:{o:[''], c:['الليلة على {t} 🔪','رأيي نخلص من {t}','خلّونا نغتال {t}','{t} لازم يروح الليلة','هدفنا {t}'], e:['','كثير بيحكي علينا','قبل ما يكشفنا','ما في وقت']},
+  mOk:{o:[''], c:['ماشي، على {t} 👍','تمام، {t} الليلة','اتفقنا على {t}','ولا يهمك، {t}'], e:['']},
+  mSug:{o:[''], c:['شو رأيكم بـ{t}؟','أنا مع إنه نخلص من {t}','{t} خطير علينا','اقتراحي {t}'], e:['','بيشك فينا كثير','قرّب يكشفنا']},
 };
-const RS={votedTown:'صوّت على {x} وطلع صالح', accTown:'كان يطلّع على {x} وطلع صالح', mayor:'صوّت ضد شيخ الصالحين!', defMafia:'كان يدافع عن {x} وطلع مافيا',
-  me:'من أول اللعبة بيطلّع عليّ وأنا متأكد من حالي', victim:'{x} الله يرحمه كان شاكك فيه وانقتل', quiet:'ساكت من أول اللعبة وما بيحكي'};
-function botSay(b,text){ hostHandle(b.pid,{t:'chat',text}); lastBotChat=Date.now(); }
-function nightLine(){
-  if(H.round===1) return rnd(L.first);
-  const n=(H.nh||[]).find(x=>x.r===H.round); if(!n) return null;
-  if(n.silenced && P(n.silenced).alive && Math.random()<.3) return fill(rnd(L.silenced),{s:nmOf(n.silenced)});
-  if(n.killed) return fill(rnd(L.killed),{v:nmOf(n.killed)});
-  if(n.saved) return rnd(L.saved);
-  if(n.shot) return rnd(L.shot);
+const RS={votedTown:['صوّت على {x} وطلع صالح','كان من اللي طلّعوا {x} وطلع صالح','امبارح دفش على {x} وطلع بريء'],
+  accTown:['كان يطلّع على {x} وطلع صالح','ضل يتهم {x} لحد ما طلع وطلع صالح'], mayor:['صوّت ضد شيخ الصالحين!','حتى شيخ الصالحين ما سلم منه'],
+  defMafia:['كان يدافع عن {x} وطلع مافيا','ضل يحامي عن {x} واتضح إنه مافيا'], me:['من أول اللعبة بيطلّع عليّ وأنا متأكد من حالي','مركّز عليّ بدون سبب وأنا عارف حالي صالح'],
+  victim:['{x} الله يرحمه كان شاكك فيه وانقتل','آخر واحد شك فيه هو {x} وانقتل بنفس الليلة'], quiet:['ساكت من أول اللعبة','ما سمعنا منه ولا كلمة','مختفي وما بيحكي']};
+function say(kind, v){
+  const g=GR[kind]; if(!g) return null; v=v||{};
+  const used=BM._used||(BM._used={}), rc=BM._rc||(BM._rc=[]);
+  for(let i=0;i<50;i++){
+    const c=rnd(g.c); if(i<35 && rc.includes(c)) continue;   // نفس قلب الجملة ما بيرجع إلا بعد فترة
+    const line=fill([rnd(g.o), c, v.r||'', rnd(g.e)].filter(Boolean).reduce((a,x)=>a ? a+(/[؟?!]$/.test(a)?' ':'، ')+x : x,''), v);
+    if(used[line]) continue;
+    used[line]=1; rc.push(c); if(rc.length>10) rc.shift(); return line;
+  }
   return null;
 }
-function talkLine(b,M){ const l=talkLine0(b,M); if(!l) return l; M.used=M.used||{}; if(M.used[l]) return null; M.used[l]=1; return l; }
-function talkLine0(b,M){
+function botSay(b,text){ if(!text) return; hostHandle(b.pid,{t:'chat',text}); lastBotChat=Date.now(); }
+function nightLine(){
+  if(H.round===1) return say('first');
+  const n=(H.nh||[]).find(x=>x.r===H.round); if(!n) return null;
+  if(n.silenced && P(n.silenced).alive && Math.random()<.3) return say('silenced',{s:nmOf(n.silenced)});
+  if(n.killed) return say('killed',{v:nmOf(n.killed)});
+  if(n.saved) return say('saved');
+  if(n.shot) return say('shot');
+  return null;
+}
+function talkLine(b,M){
   const maf=isM(b.role);
-  // حدا اتّهمني أو سألني؟
   let newest=M.seen||0;
   for(let i=H.chat.length-1;i>=0;i--){ const c=H.chat[i];
     if(c.ts<=(M.seen||0)) break; newest=Math.max(newest,c.ts);
     if(c.g!==H.gid||c.r!==H.round||c.ch!=='all'||!c.from||c.from===b.pid||c.sys) continue;
     const ms=mentions(c).find(x=>x.pid===b.pid); if(!ms) continue;
     const fp=P(c.from); M.seen=newest;
-    if(ms.s>0) return fill(rnd(L.def),{a:nmOf(fp.pid)});
-    if(ms.q && !fp.bot){ const t=dayTarget(b); if(t) return fill(rnd(L.answer),{t:nmOf(t)}); }
+    if(ms.s>0) return say('def',{a:nmOf(fp.pid)});
+    if(ms.q && !fp.bot){ const t=dayTarget(b); if(t) return say('answer',{t:nmOf(t)}); }
   }
   M.seen=newest;
   if(!M.s.reacted){ M.s.reacted=true; if(Math.random()<.7){ const l=nightLine(); if(l) return l; } }
-  if(H.round===1 && Math.random()<.35) return rnd(L.first);
+  if(H.round===1 && Math.random()<.35) return say('first');
   const t=dayTarget(b); if(!t) return null;
-  if(!maf && Math.random()<.15){ const {sus}=computeSus(b,false); const lo=argmax(Object.fromEntries(Object.entries(sus).map(([k,v])=>[k,-v])), k=>k===t||P(k).pub); if(lo) return fill(rnd(L.trust),{t:nmOf(lo)}); }
-  // إذا حدا سبقني واتّهم نفس الشخص، بوافقه بدل ما أعيد نفس الحكي
+  if(!maf && Math.random()<.15){ const {sus}=computeSus(b,false); const lo=argmax(Object.fromEntries(Object.entries(sus).map(([k,v])=>[k,-v])), k=>k===t||P(k).pub); if(lo) return say('trust',{t:nmOf(lo)}); }
   const recent=H.chat.slice(-6).filter(c=>c.g===H.gid&&c.ch==='all'&&c.from&&c.from!==b.pid&&mentions(c).some(m=>m.pid===t&&m.s>0));
-  if(recent.length && Math.random()<.6) return fill(rnd(L.agree),{t:nmOf(t), a:nmOf(recent[recent.length-1].from)});
+  if(recent.length && Math.random()<.6) return say('agree',{t:nmOf(t), a:nmOf(recent[recent.length-1].from)});
   const {why}=computeSus(b,maf); const rs=(why[t]||[]).sort((x,y)=>y.w-x.w)[0];
-  if(rs && RS[rs.k]) return fill(rnd(L.acc),{t:nmOf(t), r:fill(RS[rs.k],{x:rs.x?nmOf(rs.x):''})});
-  return fill(rnd(L.bare),{t:nmOf(t)});
+  const r = rs && RS[rs.k] && Math.random()<.75 ? fill(rnd(RS[rs.k]),{x:rs.x?nmOf(rs.x):''}) : '';
+  return say('acc',{t:nmOf(t), r});
 }
 function mayorMaybe(b){
   if(b.role!=='mayor' || H.mayorRevealed) return;
@@ -653,7 +667,7 @@ function mayorMaybe(b){
     else if(live().length<=5 && H.stage==='talk' && Math.random()<.25) go=true; }
   if(!go) return;
   hostHandle(b.pid,{t:'reveal'});
-  if(H.phase==='day' && H.silenced!==b.pid) botSay(b,rnd(L.mayor));
+  if(H.phase==='day' && H.silenced!==b.pid) botSay(b,say('mayor'));
 }
 
 // ---- الدماغ: كل كم ثانية كل بوت بيفكّر ----
@@ -691,8 +705,8 @@ function botThink(b,M){
     if(b.role==='medic') for(const f of H.nfull||[]) if(f.saved && f.save) M.cleared[f.save]=1;
     if(!M.s.done){ M.s.done=true;
       if(k===b){ const t=mafiaKill(b); if(t){ hostHandle(b.pid,{t:'act',kind:'kill',target:t}); if(H.phase!=='night') return;
-          if(live().some(p=>isM(p.role)&&p.pid!==b.pid)) botSay(b, fill(rnd(L.mKill),{t:nmOf(t)})); } }
-      else if(maf && k && !k.bot && lvlOf(b)>=2){ const t=mafiaKill(b); if(t) botSay(b, fill(rnd(L.mSug),{t:nmOf(t)})); }
+          if(live().some(p=>isM(p.role)&&p.pid!==b.pid)) botSay(b, say('mKill',{t:nmOf(t)})); } }
+      else if(maf && k && !k.bot && lvlOf(b)>=2){ const t=mafiaKill(b); if(t) botSay(b, say('mSug',{t:nmOf(t)})); }
       if(H.phase!=='night') return;
       if(b.role==='silencer'){ const t=silenceTarget(b); if(t) hostHandle(b.pid,{t:'act',kind:'silence',target:t}); }
       else if(b.role==='medic'){ const t=medicSave(b); if(t) hostHandle(b.pid,{t:'act',kind:'save',target:t}); }
@@ -700,7 +714,7 @@ function botThink(b,M){
       return;
     }
     // الشيخ البوت بيسمع لجماعته البشر بدردشة المافيا
-    if(k===b && H.night.kill){ const s=mafiaSuggest(); if(s && s!==H.night.kill){ botSay(b, fill(rnd(L.mOk),{t:nmOf(s)})); hostHandle(b.pid,{t:'act',kind:'kill',target:s}); } }
+    if(k===b && H.night.kill){ const s=mafiaSuggest(); if(s && s!==H.night.kill){ botSay(b, say('mOk',{t:nmOf(s)})); hostHandle(b.pid,{t:'act',kind:'kill',target:s}); } }
     return;
   }
   if(H.phase!=='day') return;
@@ -717,7 +731,7 @@ function botThink(b,M){
   if(H.stage==='vote'){
     const t= isM(b.role) ? mafiaVote(b) : townVote(b);
     if(t && H.votes[b.pid]!==t){ const had=!!H.votes[b.pid]; hostHandle(b.pid,{t:'vote',target:t});
-      if(H.phase==='day' && H.stage==='vote' && !had && H.silenced!==b.pid && Math.random()<.3 && now-lastBotChat>2500) botSay(b, fill(rnd(L.vote),{t:nmOf(t)})); }
+      if(H.phase==='day' && H.stage==='vote' && !had && H.silenced!==b.pid && Math.random()<.3 && now-lastBotChat>2500) botSay(b, say('vote',{t:nmOf(t)})); }
   }
 }
 
