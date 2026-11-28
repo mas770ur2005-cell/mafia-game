@@ -32,7 +32,8 @@ The Mafia wins when its members equal the remaining town players. The town wins 
 - Private Mafia chat at night, a separate chat for eliminated players
 - Host settings: number of Mafia, toggle each role, timers, reveal roles on death
 - Sound effects and vibration, night/day themes
-- Test mode: the host can add bot players that play on their own, to try the game solo
+- Bot players with three levels (easy, medium, hard), so you can play solo or fill a small table. Bots only use what their role is allowed to know: they read the votes, the public chat and revealed cards, accuse and defend in the chat, and Mafia bots coordinate with human Mafia players in the secret chat
+- Night timer, a public record of who voted for whom, and an end-of-game summary of every night's actions
 
 ## Tech
 Single HTML file with plain JavaScript and CSS. Players connect peer-to-peer with [PeerJS](https://peerjs.com/) (WebRTC). The host's browser runs the game, so the host should keep the page open.
