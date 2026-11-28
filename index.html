@@ -232,9 +232,9 @@ function hostHandle(pid, m){
   const me = P(pid);
   switch(m.t){
     case 'join': {
-      const name = String(m.name||'لاعب').replace(/\s+/g,' ').trim().slice(0,18) || 'لاعب';
-      if(me){ me.name=name; me.connected=true; }
-      else { const spec = H.phase!=='lobby'; H.players.push({pid, name, alive:!spec, role:null, connected:true, spec});
+      const name = String(m.name||'لاعب').replace(/\s+/g,' ').trim().slice(0,18) || 'لاعب', g = m.g==='f'?'f':'m';
+      if(me){ me.name=name; me.g=g; me.connected=true; }
+      else { const spec = H.phase!=='lobby'; H.players.push({pid, name, g, alive:!spec, role:null, connected:true, spec});
         sysChat(spec ? `${name} دخل يتفرّج 👀` : `${name} قعد على الطاولة 👋`); }
       break;
     }
@@ -593,7 +593,7 @@ const dayTarget=b=> isM(b.role) ? mafiaPlan(b) : townVote(b);
 // {t} اسم · {g:t:مذكر|مؤنث} بيختار حسب جنس صاحب الاسم
 const FEM_BOTS=['أم خليل','سلمى','رهف','تالا','جود','ليان','ميرا','نايا'];
 const FEM_NAMES=['سارة','مريم','فاطمة','نور','هبة','لمار','رغد','آية','دعاء','إسراء','أسماء','رنا','دينا','لينا','ليلى','هدى','منى','سلمى','رهف','تالا','جود','ليان','ميرا','نايا','شهد','روان','بيان','حلا','غدير','ياسمين','سجى','ديما','لانا','جنى','رزان','ريم','نسرين','آلاء','إيمان','أمل','وعد','سندس','هالة','رشا','عبير','مها','ندى','سما','تسنيم','بتول','زينب','خديجة','عائشة','حنين','أريج','لجين','جمانة','رؤى','ريماس','ميس','مرح','سديل','ضحى','نغم','رهام','أسيل','شيماء','هيا','دانة','لميس'].map(NRM);
-function isFem(p){ if(!p) return false; const n=NRM(p.name).trim(); if(n.startsWith('ام ')) return true;
+function isFem(p){ if(!p) return false; if(p.g) return p.g==='f'; const n=NRM(p.name).trim(); if(n.startsWith('ام ')) return true;
   if(p.bot) return FEM_BOTS.map(NRM).includes(n); return FEM_NAMES.includes(n.split(/\s+/)[0]); }
 const OPEN=['','','','','بصراحة','والله','يا جماعة','اسمعوا','بدون زعل','طيب','من الآخر','لا تزعلوا مني','شوفوا','خلّيني أحكيها','بس ركّزوا معي','اسمحولي',
   'بيني وبينكم','عن جد','يا شباب','بالعقل','خلّينا نكون واضحين','بكل صراحة','أنا بحكيها وخلص','على ضميري','بدّي أقول إشي','حطّوها ببالكم','من أول اليوم وأنا بفكر','بلا لف ودوران','وحياة الله','اللي شايفه'];
@@ -804,8 +804,9 @@ function broadcast(){
 function createRoom(name, resume){
   if(!window.Peer){ errMsg='مكتبة الاتصال ما تحمّلت. تأكد من الإنترنت وحدّث الصفحة.'; renderHome(); return; }
   isHost=true;
-  if(resume){ H=resume; roomCode=H.code; H.vh=H.vh||[]; H.nh=H.nh||[]; H.nfull=H.nfull||[]; H.gid=H.gid||1; const me=P(myPid); if(me) me.name=name; }
-  else { roomCode=rid(5); H=newState(roomCode); H.players.push({pid:myPid, name, alive:true, role:null, connected:true, spec:false}); }
+  const myG=store.get('mafia_gender')==='f'?'f':'m';
+  if(resume){ H=resume; roomCode=H.code; H.vh=H.vh||[]; H.nh=H.nh||[]; H.nfull=H.nfull||[]; H.gid=H.gid||1; const me=P(myPid); if(me){ me.name=name; me.g=myG; } }
+  else { roomCode=rid(5); H=newState(roomCode); H.players.push({pid:myPid, name, g:myG, alive:true, role:null, connected:true, spec:false}); }
   store.set('mafia_name', name); hostTimer();
   status('جاري تجهيز الطاولة…');
   let tries=0;
@@ -849,7 +850,7 @@ function joinRoom(name, code){
 function connectHost(name){
   hostConn=peer.connect(PREFIX+roomCode, {reliable:true});
   const to=setTimeout(()=>{ if(!hostConn.open){ if(V) lostHost(); else { errMsg='الاتصال طوّل كثير. ممكن الشبكة بتمنع الاتصال المباشر — جرّب واي فاي أو شبكة ثانية.'; renderHome(); } } },15000);
-  hostConn.on('open', ()=>{ clearTimeout(to); hostConn.send({t:'join', pid:myPid, name}); });
+  hostConn.on('open', ()=>{ clearTimeout(to); hostConn.send({t:'join', pid:myPid, name, g: store.get('mafia_gender')==='f'?'f':'m'}); });
   hostConn.on('data', m=>{
     if(m && m.t==='view') onView(m.v);
     if(m && m.t==='kicked'){ store.del('mafia_join'); V=null; try{peer.destroy()}catch(e){} errMsg='المضيف طلّعك من الغرفة'; renderHome(); }
@@ -877,7 +878,7 @@ const rich = s => esc(s).replace(/&lt;(.+?)&gt;/g,'<b style="color:var(--gold2)"
 
 function renderHome(){
   const name=store.get('mafia_name')||'', url=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
-  const saved=store.get('mafia_host'), sj=store.get('mafia_join');
+  const saved=store.get('mafia_host'), sj=store.get('mafia_join'), gender=store.get('mafia_gender')==='f'?'f':'m';
   document.body.classList.remove('day');
   $('#app').innerHTML=`
   <div class="brand"><div class="t">مافيا</div><div class="s">ليلة في المدينة… مين فيكم المافيا؟</div></div>
@@ -885,6 +886,7 @@ function renderHome(){
   <div class="card">
     <h3>👤 اسمك على الطاولة</h3>
     <input id="nm" maxlength="18" placeholder="اكتب اسمك" value="${esc(name)}">
+    <div class="seg" style="margin-bottom:10px">${[['m','🧑 شب'],['f','👩 صبية']].map(([k,l])=>`<button style="flex:1;padding:10px" class="${gender===k?'on':''}" onclick="setGender('${k}')">${l}</button>`).join('')}</div>
     ${saved&&saved.code?`<button class="full" style="margin-bottom:8px" onclick="go('resume')">↩️ رجّع غرفتك <b dir="ltr">${esc(saved.code)}</b></button>`:''}
     ${sj&&!url?`<button class="full" style="margin-bottom:8px" onclick="go('rejoin')">↩️ ارجع لغرفة <b dir="ltr">${esc(sj.code)}</b></button>`:''}
     <button class="gold full" onclick="go('create')">🃏 افتح طاولة جديدة</button>
@@ -905,6 +907,7 @@ function renderHome(){
   errMsg='';
   if(url) setTimeout(()=>{ const b=$('#joinBtn'); b&&b.classList.add('gold'); },0);
 }
+function setGender(g){ const n=$('#nm'), c=$('#cd'); if(n) store.set('mafia_name',n.value.trim()); const code=c?c.value:''; store.set('mafia_gender',g); renderHome(); if(code&&$('#cd')) $('#cd').value=code; }
 function go(kind){
   const name=($('#nm').value||'').trim();
   if(!name){ errMsg='اكتب اسمك أول 🙂'; renderHome(); return; }
