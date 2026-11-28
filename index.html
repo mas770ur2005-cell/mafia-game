@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#070914">
+<meta name="theme-color" content="#0A1F18">
 <title>مافيا — ليلة المدينة</title>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <style>
@@ -148,17 +148,122 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 .waitlist span.ok{background:rgba(47,174,110,.2)}
 .rules p{margin:6px 0;font-size:14px;line-height:1.7}
 .rules b{color:var(--gold2)}
+/* ================= طاولة الكازينو ================= */
+:root{--bg1:#0A1F18;--bg2:#0A1F18;--ink:#F4ECDA;--mut:#A9B8AE;--card:#0F2A21;--card2:rgba(244,236,218,.06);--line:#24473A;--gold:#E0B860;--gold2:#E0B860;--blood:#D3263A;--blood2:#FF6B7D;--good:#2F8A58;--ivory:#FFFDF8;--maroon:#6B111D;--dark:#2B1D12}
+body.day{--bg1:#0E2A20;--bg2:#0E2A20;--ink:#F4ECDA;--mut:#A9B8AE;--card:#0F2A21;--card2:rgba(244,236,218,.06);--line:#24473A;--gold:#E0B860;--gold2:#E0B860}
+html{background:#0A1F18}
+#sky{background:radial-gradient(ellipse 110% 70% at 50% 38%,rgba(46,120,88,.40),rgba(46,120,88,0) 70%),#0A1F18}
+body.night #sky{background:radial-gradient(ellipse 120% 55% at 50% 0%,rgba(46,120,88,.22),rgba(46,120,88,0) 65%),#06140F}
+body.day #sky{background:radial-gradient(ellipse 120% 60% at 50% 10%,rgba(240,200,120,.20),rgba(240,200,120,0) 60%),radial-gradient(ellipse 110% 70% at 50% 45%,rgba(56,140,102,.45),rgba(56,140,102,0) 70%),#0E2A20}
+#sky>*{display:none!important}
+.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.night .card{background:#0C231B;border-color:#1E3D31}
+.card h3{font-size:16px;font-weight:800}
+button{border-radius:12px;min-height:44px;background:var(--card);border:1px solid var(--line)}
+button.gold{background:#E0B860;color:#1A1208;border:0;box-shadow:none;font-weight:800}
+button.red{background:#D3263A;color:#fff;border:0}
+button.big{min-height:54px;font-size:17px}
+input{background:#0F2A21;border:1px solid var(--line);border-radius:12px;height:50px;margin-bottom:0}
+input:focus{border-color:#E0B860}
+label.lb{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.err{background:rgba(211,38,58,.18);border-color:#D3263A}
+.pill{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.ib{min-height:34px;display:inline-flex;align-items:center;justify-content:center;background:transparent}
+.ib svg{width:20px;height:20px}
+.logo-s{font-family:'Amiri',serif;font-weight:700;font-size:30px;line-height:1;color:#E0B860}
+.top{margin:4px 0 14px}
+.note{background:#0F2A21;border:1px solid var(--line)}
+.note.red{background:rgba(211,38,58,.16);border-color:rgba(211,38,58,.5);color:#FF9AA6}
+.seg button.on{background:#E0B860;color:#1A1208;border-color:#E0B860}
+.sw.on{background:#E0B860;border-color:#E0B860}
+.mk{background:#D3263A}.mk.g{background:#E0B860;color:#1A1208}
+.hero .ttl{color:var(--ink);font-weight:700}
+.timer{background:transparent;border:1px solid var(--line)}
+.timer.low{color:#FF6B7D}
+.code{display:none}
+/* الرئيسية */
+.hh{display:flex;flex-direction:column;align-items:center;padding:22px 0 0}
+.hh .kick{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--mut)}
+.hh .logo{font-family:'Amiri',serif;font-weight:700;font-size:72px;line-height:1.05;color:#E0B860}
+.hh .tag{font-size:14px;color:var(--mut);margin-top:4px}
+.fan{position:relative;height:150px;margin:18px 0 20px;display:flex;justify-content:center}
+.cb{position:absolute;top:14px;width:96px;height:136px;box-sizing:border-box;background:#5A0E18;border:2px solid #E0B860;border-radius:12px;padding:6px}
+.cb:after{content:'';display:block;height:100%;box-sizing:border-box;border:1px solid rgba(224,184,96,.45);border-radius:8px;background:repeating-linear-gradient(45deg,rgba(224,184,96,.10) 0 2px,transparent 2px 10px)}
+.cb.l{transform:translateX(-62px) rotate(-12deg)}.cb.r{transform:translateX(62px) rotate(12deg)}
+.cb.c{top:0;width:106px;height:150px;background:#6B111D;box-shadow:0 16px 36px rgba(0,0,0,.6),0 0 46px rgba(224,184,96,.28);display:flex;align-items:center;justify-content:center}
+.cb.c:after{display:none}
+.cb.c .e{width:66px;height:66px;border-radius:50%;border:1.5px solid #E0B860;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-weight:700;font-size:24px;color:#E0B860;box-shadow:0 0 0 6px #6B111D,0 0 0 7px rgba(224,184,96,.45)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.g2 button{min-height:46px;font-size:15px;color:var(--mut)}
+.g2 button.on{border:1.5px solid #E0B860;background:rgba(224,184,96,.14);color:var(--ink)}
+.or{display:flex;align-items:center;gap:10px;color:#7FA191;font-size:12px;font-weight:700;margin:22px 0 14px}
+.or:before,.or:after{content:'';flex:1;height:1px;background:#1C3A2F}
+.cbox{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.cbox input{height:58px;padding:0;text-align:center;font-size:26px;font-weight:800;text-transform:uppercase;background:#F4ECDA;color:#1A1208;border:0;border-radius:10px;caret-color:#D3263A}
+.cbox input:placeholder-shown{background:#0F2A21;border:1.5px dashed #36594B}
+.cbox input:focus{outline:2px solid #E0B860;outline-offset:1px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 12px}
+.tiles div{height:56px;border-radius:10px;background:#F4ECDA;color:#1A1208;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.row3 a{display:block}
+.row3 button{width:100%;font-size:14px;background:#0A1F18}
+/* كروت اللاعبين */
+.table{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+.tok{background:var(--ivory);border:1.5px solid #B8893A;border-radius:10px;padding:10px 3px 8px;gap:4px;color:var(--dark)}
+.tok .av{width:40px;height:40px;border-radius:50%;background:transparent!important;border:1.5px solid #B8893A;box-shadow:none;font-family:'Amiri',serif;font-weight:700;font-size:21px;color:#8E1B2C}
+.tok .nm{color:var(--dark);font-weight:800}
+.tok .rl,.tok .who{color:#6B5A45}
+.tok.sel{background:var(--ivory)}
+.tok.sel:hover{border-color:#E0B860}
+.tok.on{border:3px solid #E0B860;box-shadow:0 0 0 3px rgba(224,184,96,.35);background:var(--ivory)}
+.tok.on.dng{border-color:#D3263A;box-shadow:0 0 0 3px rgba(211,38,58,.40),0 0 24px rgba(211,38,58,.45)}
+.tok.bk{background:#6B111D;border-color:#E0B860;color:var(--ink)}
+.tok.bk .av{border-color:#E0B860;color:#E0B860}
+.tok.bk .nm{color:#F4ECDA}.tok.bk .rl{color:#F1DDAA}
+.tok.dead{opacity:.55}
+.tok.dead .av{filter:none}
+.tok .skull{background:#D3263A;top:30px}
+.tok .bd{background:#E0B860;color:#1A1208}
+.tok .off{background:#7FA191;border-color:var(--ivory);top:44px}
+.dist span{background:#F4ECDA;color:#1A1208;border:0;font-weight:700;border-radius:8px}
+.dist span.m{background:#6B111D;color:#F4ECDA}
+/* كرت الدور */
+.flip{width:262px;height:378px}
+.back{background:#6B111D;border:2px solid #E0B860;padding:8px;box-sizing:border-box;display:block}
+.back .in2{height:100%;box-sizing:border-box;border:1px solid rgba(224,184,96,.5);border-radius:12px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,rgba(224,184,96,.08) 0 2px,transparent 2px 12px)}
+.back .emb{width:110px;height:110px;font-size:36px;color:#E0B860;border-color:#E0B860;background:#6B111D;box-shadow:0 0 0 8px #6B111D,0 0 0 9px rgba(224,184,96,.45)}
+.back .hint{color:#F1DDAA;bottom:22px}
+.front{background:#F4ECDA;border:2px solid #B8893A;padding:20px 16px 14px}
+.front:before{inset:8px;border-color:rgba(184,137,58,.6)}
+.front .cn{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;font-family:'Amiri',serif;font-weight:700;font-size:20px}
+.front.m .cn,.front.m .ico{color:#8E1B2C}.front.g .cn,.front.g .ico{color:#2C6E4E}
+.front.m .team{background:#8E1B2C}.front.g .team{background:#2C6E4E}
+.front .ico{width:100px;height:100px;font-size:58px;margin:18px 0 10px;border-color:#B8893A;background:transparent;box-shadow:none}
+.front .rn{font-size:32px}
+/* الإعلانات والدردشة */
+.ov{background:rgba(4,16,11,.88)}
+.ov .big{color:#E0B860}
+.ov .ln{background:rgba(244,236,218,.06);border-color:#24473A}
+.msg{background:rgba(244,236,218,.06)}
+.msg.me{background:rgba(224,184,96,.16)}
+.msg.mafia{background:rgba(211,38,58,.16);border-color:rgba(211,38,58,.45)}
+.msg b{color:#E0B860}
+.msg.sys{color:var(--mut)}
+/* شريط التنقل */
+.tabs{background:#081A14;border-top:1px solid #1C3A2F;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
+.tabs a{position:relative;flex:1;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:#8FA89C;font-size:12px;font-weight:700;cursor:pointer}
+.tabs a.on{color:#E0B860;font-weight:800}
+.tabs a svg{width:22px;height:22px}
+.tabs .n{position:absolute;top:2px;left:50%;margin-left:6px;min-width:18px;height:18px;border-radius:9px;background:#D3263A;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.rules p{color:var(--ink)}
+.rules b{color:#E0B860}
 </style>
 </head>
 <body>
 <div id="sky"><div class="sun"></div><div class="moon"></div>
 <svg class="city" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="#05060d" d="M0 120V78h18V60h14v18h10V44h22v34h8V66h12V30l10-14 10 14v48h10V56h20v22h8V40h6V26h4v14h6v38h14V62h18v16h8V48l14-10 14 10v30h10V70h16V54h12v24h10V36h8l8-8 8 8v42h12V64h14v14h10V50h18v28h12V120z"/></svg></div>
 <div class="wrap" id="app"></div>
-<div class="tabs hidden" id="tabs">
-  <button id="tGame" class="on" onclick="setTab('game')">الطاولة</button>
-  <button id="tChat" onclick="setTab('chat')">الدردشة <span id="unread"></span></button>
-  <button id="tLog" onclick="setTab('log')">الأحداث</button>
-</div>
+<nav class="tabs" id="tabs"></nav>
 <div id="ovRoot"></div>
 <div class="toast hidden" id="toast"></div>
 <script>
@@ -174,6 +279,7 @@ function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.remove('
 function vib(p){ try{ navigator.vibrate && navigator.vibrate(p) }catch(e){} }
 const COLORS=['#b23a48','#3a6ea5','#2a9d8f','#8e5ad6','#d17a22','#4f772d','#c2185b','#00838f','#6d4c41','#5c6bc0','#ad1457','#2e7d32','#ef6c00','#455a64'];
 function colorOf(pid){ let h=0; for(const c of pid) h=(h*31+c.charCodeAt(0))>>>0; return COLORS[h%COLORS.length]; }
+function initialOf(n){ const w=String(n).trim().split(/\s+/); const k=(w.length>1&&/^(أبو|ابو|أم|ام|الحج|الأستاذ|الاستاذ)$/.test(w[0]))?w[1]:w[0]; return Array.from(k.replace(/^ال(?=..)/,''))[0]||'؟'; }
 function initial(n){ return (Array.from(String(n).trim())[0]||'؟'); }
 
 // نجوم السما
@@ -867,48 +973,71 @@ function leaveRoom(){
   else { try{ send({t:'leave'}) }catch(e){} store.del('mafia_join'); }
   try{ peer && peer.destroy() }catch(e){}
   peer=null; H=null; V=null; conns={}; isHost=false; hostConn=null; seenAnn=null;
-  $('#tabs').classList.add('hidden'); document.body.classList.remove('day'); $('#ovRoot').innerHTML='';
+  document.body.classList.remove('day'); document.body.classList.remove('night'); $('#ovRoot').innerHTML='';
   renderHome();
 }
 </script>
 <script>
 // ======================= الواجهة =======================
+const ICON={
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ rules:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ game:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ log:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+ card:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 9l2 3-2 3-2-3z"/>',
+ sound:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+ mute:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/>'
+};
+const svg = k => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+function setNav(items, active, fn){
+  $('#tabs').innerHTML = items.map(([k,l,badge])=>`<a role="button" aria-label="${l}" class="${k===active?'on':''}" onclick="${fn}('${k}')">${svg(k)}${l}${badge?`<span class="n">${badge}</span>`:''}</a>`).join('');
+}
+let homeTab='home';
 let tab='game', seenChat=0, errMsg='', seenAnn=store.get('mafia_seen_ann'), sel=null, cardOpen=false, recvAt=0, confirmLeave=false;
-function status(t){ $('#app').innerHTML=`<div class="brand"><div class="t">مافيا</div></div><div class="card" style="text-align:center">${esc(t)}<br><br><button onclick="leaveRoom()">إلغاء</button></div>`; }
+function status(t){ $('#tabs').innerHTML=''; $('#app').innerHTML=`<div class="hh"><div class="logo">مافيا</div></div><div class="card" style="text-align:center">${esc(t)}<br><br><button onclick="leaveRoom()">إلغاء</button></div>`; }
 const rich = s => esc(s).replace(/&lt;(.+?)&gt;/g,'<b style="color:var(--gold2)">$1</b>');
 
 function renderHome(){
-  const name=store.get('mafia_name')||'', url=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
+  const name=store.get('mafia_name')||'', url=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
   const saved=store.get('mafia_host'), sj=store.get('mafia_join'), gender=store.get('mafia_gender')==='f'?'f':'m';
-  document.body.classList.remove('day');
-  $('#app').innerHTML=`
-  <div class="brand"><div class="t">مافيا</div><div class="s">ليلة في المدينة… مين فيكم المافيا؟</div></div>
-  ${errMsg?`<div class="err">${esc(errMsg)}</div>`:''}
-  <div class="card">
-    <h3>اسمك على الطاولة</h3>
-    <input id="nm" maxlength="18" placeholder="اكتب اسمك" value="${esc(name)}">
-    <div class="seg" style="margin-bottom:10px">${[['m','شب'],['f','صبية']].map(([k,l])=>`<button style="flex:1;padding:10px" class="${gender===k?'on':''}" onclick="setGender('${k}')">${l}</button>`).join('')}</div>
-    ${saved&&saved.code?`<button class="full" style="margin-bottom:8px" onclick="go('resume')">رجّع غرفتك <b dir="ltr">${esc(saved.code)}</b></button>`:''}
-    ${sj&&!url?`<button class="full" style="margin-bottom:8px" onclick="go('rejoin')">ارجع لغرفة <b dir="ltr">${esc(sj.code)}</b></button>`:''}
-    <button class="gold full" onclick="go('create')">افتح طاولة جديدة</button>
-  </div>
-  <div class="card">
-    <h3>ادخل طاولة صاحبك</h3>
-    <input id="cd" maxlength="6" placeholder="كود الغرفة" style="direction:ltr;text-align:center;letter-spacing:6px;text-transform:uppercase;font-weight:800" value="${esc(url)}">
-    <button class="full" id="joinBtn" onclick="go('join')">ادخل الغرفة</button>
-  </div>
-  <div class="card rules">
-    <h3>القوانين</h3>
+  document.body.classList.remove('day'); document.body.classList.remove('night');
+  setNav([['home','الرئيسية'],['rules','القوانين'],['settings','الإعدادات']], homeTab, 'setHome');
+  if(homeTab==='rules'){ $('#app').innerHTML=`<div class="top"><span class="logo-s">مافيا</span></div><div class="card rules">
+    <h3>القوانين وطريقة اللعب</h3>
     <p>بتنسحب الكروت عشوائي. <b>المافيا</b> بتعرف بعضها وبتغتال كل ليلة. <b>الصالحين</b> لازم يكشفوهم بالنقاش والتصويت.</p>
-    <p><b>شيخ المافيا</b> بيقرّر الاغتيال · <b>مافيا التسكيت</b> بيسكّت واحد · <b>مافيا</b></p>
-    <p><b>شيخ الصالحين</b> بيكشف كرته وصوته بـ3 · <b>الولد الصالح</b> بيسحب حدا معه · <b>الإسعاف</b> بينقذ · <b>القنّاص</b> رصاصة وحدة</p>
+    <p><b>شيخ المافيا</b> بيقرّر مين ينغتال. <b>مافيا التسكيت</b> بيسكّت واحد طول النهار، وبيقدر يسكّت حاله.</p>
+    <p><b>شيخ الصالحين</b> بيكشف كرته وصوته بيصير بـ3. <b>الولد الصالح</b> بيسحب حدا معه لما يطلع. <b>الإسعاف</b> بيحاول ينقذ اللي رح ينغتال. <b>القنّاص</b> معه رصاصة وحدة باللعبة.</p>
     <p>المافيا بتفوز لما يصير عددها قد الصالحين، والصالحين بيفوزوا لما يطلّعوا كل المافيا.</p>
-    <p class="mut">نصيحة: افتحوا مكالمة صوتية مع بعض وانتو بتلعبوا — وخلّي صفحة المضيف مفتوحة للآخر.</p>
-  </div>`;
+    <p class="mut">نصيحة: افتحوا مكالمة صوتية مع بعض وانتو بتلعبوا، وخلّي صفحة المضيف مفتوحة للآخر.</p></div>`; return; }
+  if(homeTab==='settings'){ $('#app').innerHTML=`<div class="top"><span class="logo-s">مافيا</span></div><div class="card"><h3>الإعدادات</h3>
+    <div class="set"><div class="l">الأصوات<small>أصوات الليل والإعلانات والعدّاد</small></div><button class="sw ${soundOn?'on':''}" aria-label="الأصوات" onclick="toggleSound()"></button></div>
+    <div class="set"><div class="l">الاهتزاز<small>بيهتز الجوال لما حدا ينقتل أو يبلّش التصويت</small></div><span class="mut">تلقائي</span></div></div>`; return; }
+  $('#app').innerHTML=`
+  <div class="hh"><div class="kick">لعبة</div><div class="logo">مافيا</div><div class="tag">ليلة في المدينة. مين فيكم المافيا؟</div></div>
+  <div class="fan" aria-hidden="true"><div class="cb l"></div><div class="cb r"></div><div class="cb c"><div class="e">مافيا</div></div></div>
+  ${errMsg?`<div class="err">${esc(errMsg)}</div>`:''}
+  <label class="lb" for="nm">اسمك على الطاولة</label>
+  <input id="nm" maxlength="18" placeholder="اكتب اسمك" value="${esc(name)}">
+  <div class="g2">${[['m','شب'],['f','صبية']].map(([k,l])=>`<button class="${gender===k?'on':''}" onclick="setGender('${k}')">${l}</button>`).join('')}</div>
+  ${saved&&saved.code?`<button class="full" style="margin-bottom:8px" onclick="go('resume')">رجّع غرفتك <b dir="ltr">${esc(saved.code)}</b></button>`:''}
+  ${sj&&!url?`<button class="full" style="margin-bottom:8px" onclick="go('rejoin')">ارجع لغرفة <b dir="ltr">${esc(sj.code)}</b></button>`:''}
+  <button class="gold full big" onclick="go('create')">افتح طاولة جديدة</button>
+  <div class="or">أو ادخل طاولة صاحبك</div>
+  <div class="cbox" dir="ltr">${[0,1,2,3,4].map(i=>`<input class="cc" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="1" aria-label="حرف ${i+1} من الكود" placeholder=" " value="${esc(url[i]||'')}" oninput="codeIn(this,${i})" onkeydown="codeKey(event,${i})" onpaste="codePaste(event)">`).join('')}</div>
+  <button class="full ${url.length===5?'gold':''}" id="joinBtn" onclick="go('join')">ادخل الغرفة</button>`;
   errMsg='';
-  if(url) setTimeout(()=>{ const b=$('#joinBtn'); b&&b.classList.add('gold'); },0);
 }
-function setGender(g){ const n=$('#nm'), c=$('#cd'); if(n) store.set('mafia_name',n.value.trim()); const code=c?c.value:''; store.set('mafia_gender',g); renderHome(); if(code&&$('#cd')) $('#cd').value=code; }
+function setHome(t){ homeTab=t; renderHome(); window.scrollTo(0,0); }
+const ccs = () => Array.from(document.querySelectorAll('.cc'));
+function getCode(){ return ccs().map(x=>x.value).join('').toUpperCase(); }
+function codeIn(el,i){ const v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,''); el.value=v.slice(-1); if(v.length>1) return fillCode(v,i); if(el.value && i<4) ccs()[i+1].focus(); markJoin(); }
+function codeKey(e,i){ if(e.key==='Backspace' && !e.target.value && i>0){ const p=ccs()[i-1]; p.value=''; p.focus(); e.preventDefault(); markJoin(); } else if(e.key==='Enter') go('join'); }
+function codePaste(e){ e.preventDefault(); fillCode((e.clipboardData||window.clipboardData).getData('text').toUpperCase().replace(/[^A-Z0-9]/g,''),0); }
+function fillCode(v,from){ const c=ccs(); for(let k=0;k<v.length && from+k<5;k++) c[from+k].value=v[k]; const nx=Math.min(4,from+v.length); c[nx].focus(); markJoin(); }
+function markJoin(){ const b=$('#joinBtn'); if(b) b.classList.toggle('gold', getCode().length===5); }
+function setGender(g){ const n=$('#nm'); if(n) store.set('mafia_name',n.value.trim()); const code=getCode(); store.set('mafia_gender',g); renderHome(); if(code) fillCode(code,0); }
 function go(kind){
   const name=($('#nm').value||'').trim();
   if(!name){ errMsg='اكتب اسمك أول '; renderHome(); return; }
@@ -916,9 +1045,9 @@ function go(kind){
   if(kind==='create'){ store.del('mafia_host'); createRoom(name); }
   else if(kind==='resume') createRoom(name, store.get('mafia_host'));
   else if(kind==='rejoin') joinRoom(name, store.get('mafia_join').code);
-  else joinRoom(name, $('#cd').value||'');
+  else joinRoom(name, getCode());
 }
-function setTab(t){ tab=t; ['Game','Chat','Log'].forEach(x=>$('#t'+x).classList.toggle('on', x.toLowerCase()===t)); $('#app').innerHTML=''; render(); window.scrollTo(0,0); }
+function setTab(t){ if(tab==='card' && t!=='card') cardOpen=false; tab=t; if(t==='card'){ cardOpen=true; SFX.card(); } $('#app').innerHTML=''; render(); window.scrollTo(0,0); }
 
 function onView(v){
   const prev=V; V=v; recvAt=Date.now();
@@ -945,29 +1074,36 @@ const roleOf = pid => { const p=V.players.find(x=>x.pid===pid); return p&&p.role
 function render(){
   if(!V) return;
   document.body.classList.toggle('day', V.phase==='day' || (V.phase==='over' && V.winner==='town') || (V.phase==='revenge'));
-  $('#tabs').classList.remove('hidden');
-  const nm=Math.max(0,V.chat.length-seenChat);
-  if(tab==='chat'){ seenChat=V.chat.length; $('#unread').innerHTML=''; } else $('#unread').innerHTML = nm>0?`<span class="n">${nm}</span>`:'';
+  document.body.classList.toggle('night', V.phase==='night' || V.phase==='intro' || (V.phase==='over' && V.winner==='mafia'));
+  if(tab==='chat') seenChat=V.chat.length;
+  const nm=Math.max(0,V.chat.length-seenChat), lobby=V.phase==='lobby';
+  if((tab==='card' && (lobby||V.spec)) || (tab==='rules' && !lobby)) tab='game';
+  setNav(lobby ? [['game','الطاولة'],['chat','الدردشة',nm||''],['rules','القوانين']]
+               : [['game','الطاولة'],['chat','الدردشة',nm||''],['log','الأحداث']].concat(V.spec?[]:[['card','كرتي']]), tab, 'setTab');
   if(tab==='chat') return renderChat();
+  if(tab==='rules'){ $('#app').innerHTML=topBar()+`<div class="card rules"><h3>القوانين</h3>
+    <p>بتنسحب الكروت عشوائي. <b>المافيا</b> بتعرف بعضها وبتغتال كل ليلة. <b>الصالحين</b> لازم يكشفوهم بالنقاش والتصويت.</p>
+    <p><b>شيخ المافيا</b> بيقرّر مين ينغتال. <b>مافيا التسكيت</b> بيسكّت واحد طول النهار. <b>شيخ الصالحين</b> بيكشف كرته وصوته بيصير بـ3. <b>الولد الصالح</b> بيسحب حدا معه لما يطلع. <b>الإسعاف</b> بيحاول ينقذ. <b>القنّاص</b> معه رصاصة وحدة.</p>
+    <p>المافيا بتفوز لما يصير عددها قد الصالحين، والصالحين بيفوزوا لما يطلّعوا كل المافيا.</p></div>`; return; }
+  if(tab==='card'){ $('#app').innerHTML=topBar()+`<div style="padding-top:8px">${roleCard(cardOpen)}</div>`; return; }
   if(tab==='log') return renderLog();
   if(V.phase==='lobby') return renderLobby();
   renderGame();
 }
 
 function topBar(){
-  const ph={intro:'التغميض',night:`الليلة ${V.round}`,day:`اليوم ${V.round}`,revenge:'انتقام',over:'النهاية',lobby:'الانتظار'}[V.phase];
-  return `<div class="top"><span class="pill" dir="ltr">#${esc(V.code)}</span><span class="pill">${ph}</span><span class="sp"></span>
-    <button class="ib" onclick="toggleSound()">${soundOn?'الصوت':'بدون صوت'}</button>
-    ${V.phase!=='lobby'&&!V.spec?`<button class="ib" onclick="cardOpen=!cardOpen;SFX.card();render()">كرتي</button>`:''}</div>`;
+  const ph={intro:'التغميض',night:`الليلة ${V.round}`,day:`اليوم ${V.round}`,revenge:'انتقام',over:'النهاية',lobby:'غرفة الانتظار'}[V.phase];
+  return `<div class="top"><span class="logo-s">مافيا</span><span class="sp"></span>
+    <button class="ib" aria-label="${soundOn?'اطفي الصوت':'شغّل الصوت'}" onclick="toggleSound()">${svg(soundOn?'sound':'mute')}</button><span class="pill">${ph}</span></div>`;
 }
-function toggleSound(){ soundOn=!soundOn; store.set('mafia_sound',soundOn); render(); }
+function toggleSound(){ soundOn=!soundOn; store.set('mafia_sound',soundOn); if(V) render(); else renderHome(); }
 
 function roleCard(open, big){
   const r=V.myRole, R=r?ROLES[r]:null; if(!R) return '';
   const mates=isM(r)? V.players.filter(p=>isM(p.role)&&p.pid!==V.me) : [];
   return `<div class="flip ${open?'open':''}" onclick="cardOpen=!cardOpen;SFX.card();render()">
-    <div class="in"><div class="face back"><div class="emb">م</div><div class="hint">اضغط لتقلب الكرت — خبّيه عن اللي جنبك</div></div>
-    <div class="face front ${R.t}"><div class="team">${R.t==='m'?'المافيا':'الصالحين'}</div><div class="ico">${R.i}</div>
+    <div class="in"><div class="face back"><div class="in2"><div class="emb">مافيا</div></div><div class="hint">اضغط لتقلب الكرت، وخبّيه عن اللي جنبك</div></div>
+    <div class="face front ${R.t}"><div class="cn"><span>${R.i}</span><span>${R.i}</span></div><div class="team">${R.t==='m'?'المافيا':'الصالحين'}</div><div class="ico">${R.i}</div>
     <div class="rn">${R.n}</div>${R.sub?`<div class="sb">(${R.sub})</div>`:''}<div class="ds">${R.d}</div></div></div></div>
     ${mates.length && open ? `<div class="mates mut">جماعتك: ${mates.map(p=>`<b>${esc(p.name)}</b> (${ROLES[p.role].n})`).join(' · ')}</div>`:''}`;
 }
@@ -976,9 +1112,9 @@ function token(p, o){
   o=o||{}; const dead=!p.alive && !p.spec;
   const role=p.role? ROLES[p.role] : null;
   const showRole = role && (p.pid!==V.me || cardOpen || dead || V.phase==='over' || p.pub);
-  const cls=['tok', dead?'dead':'', o.click?'sel':'', o.on?'on':'', o.dis?'dis':''].join(' ');
+  const cls=['tok', dead?'dead':'', o.click?'sel':'', o.on?'on':'', o.dng?'dng':'', o.back?'bk':'', o.dis?'dis':''].join(' ');
   return `<div class="${cls}" ${o.click&&!o.dis?`onclick="${o.click}"`:''}>
-    <div class="av" style="background:${colorOf(p.pid)}">${esc(initial(p.name))}</div>
+    <div class="av">${esc(initialOf(p.name))}</div>
     ${dead?'<div class="skull"></div>':''}
     ${!p.connected?'<div class="off"></div>':''}
     ${V.silenced===p.pid&&!dead&&V.phase==='day'?'<div class="bd">مسكّت</div>':''}
@@ -1001,12 +1137,13 @@ function renderLobby(){
   const sw=(key)=>`<button class="sw ${s[key]?'on':''}" onclick="setS({${key}:${!s[key]}})"></button>`;
   $('#app').innerHTML=`${topBar()}
   <div class="card" style="text-align:center">
-    <div class="mut">كود الطاولة — ابعته لأصحابك</div><div class="code">${esc(V.code)}</div>
-    <div class="row"><button onclick="copyTxt('${esc(V.code)}')">الكود</button><button onclick="copyTxt('${esc(link)}')">الرابط</button>
-    <a style="flex:1" href="https://wa.me/?text=${encodeURIComponent('تعال العب مافيا '+link)}" target="_blank"><button class="full">واتساب</button></a></div>
+    <div class="mut" style="text-align:right;font-weight:700">كود الطاولة، ابعته لأصحابك</div>
+    <div class="tiles" dir="ltr">${Array.from(V.code).map(c=>`<div>${esc(c)}</div>`).join('')}</div>
+    <div class="row3"><button onclick="copyTxt('${esc(V.code)}')">نسخ الكود</button><button onclick="copyTxt('${esc(link)}')">نسخ الرابط</button>
+    <a href="https://wa.me/?text=${encodeURIComponent('تعال العب مافيا '+link)}" target="_blank"><button>واتساب</button></a></div>
   </div>
   <div class="card"><h3>على الطاولة <span class="r">${n} لاعب ${n<7?'· الأفضل 7 وأكثر':''}</span></h3>
-    <div class="table">${V.players.map(p=>token(p,{tag: p.pid===V.host?'<span class="mk g">المضيف</span>': amHost?`<button class="ib" style="padding:2px 9px;font-size:12px" onclick="send({t:'kick',target:'${p.pid}'})">إزالة</button>`:''})).join('')}</div>
+    <div class="table">${V.players.map(p=>token(p,{back:true, tag: p.pid===V.host?'<span class="mk g">المضيف</span>': amHost?`<button class="ib" style="padding:2px 9px;font-size:12px" onclick="send({t:'kick',target:'${p.pid}'})">إزالة</button>`:''})).join('')}</div>
     ${n<4?`<p class="mut" style="text-align:center">لازم ${4-n} كمان على الأقل عشان تبلّشوا</p>`:''}
     ${amHost?`<div class="row" style="margin-top:12px"><button onclick="send({t:'addbot'})">أضف لاعب وهمي</button>${V.players.some(p=>p.bot)?`<button onclick="send({t:'clearbots'})">شيل البوتات</button>`:''}</div>
     <p class="mut" style="margin:8px 0 0;text-align:center">البوتات بتلعب لحالها: بتحلّل التصويتات والدردشة، بتتّهم وبتدافع عن حالها، والمافيا منهم بتنسّق معك بالدردشة السرية</p>`:''}
@@ -1026,7 +1163,7 @@ function renderLobby(){
     <div class="set"><div class="l">وقت الليل<small>إذا خلص الوقت بتنحسم الليلة باللي اختاروا</small></div>${seg('nightT',[[0,'بدون'],[45,'٤٥ ث'],[60,'١ د'],[90,'١.٥ د']])}</div>
     <div class="set"><div class="l">مستوى البوتات</div>${seg('botLvl',[[1,'سهل'],[2,'متوسط'],[3,'صعب']])}</div>
   </div>
-  <button class="gold full" ${n<4?'disabled':''} onclick="send({t:'start'})">اسحبوا الكروت وابدأوا</button>`
+  <button class="gold full big" ${n<4?'disabled':''} onclick="send({t:'start'})">اسحبوا الكروت وابدأوا</button>`
   :`<div class="card" style="text-align:center">استنى المضيف يبلّش اللعبة…</div>`}
   <button class="full" style="margin-top:10px" onclick="leaveAsk()">اطلع من الغرفة</button>`;
 }
@@ -1083,7 +1220,7 @@ function renderGame(){
       for(const [v,t] of Object.entries(V.votes)){ tally[t]=(tally[t]||0)+w(v); (who[t]=who[t]||[]).push(nameOf(v)+(w(v)>1?' (٣ أصوات)':'')); }
       const my=V.votes[V.me];
       act=`<div class="card"><h3>مين بتشك فيه؟ <span class="r">${V.myAlive?'بتقدر تغيّر صوتك':'إنت برّا اللعبة'}</span></h3>
-        <div class="table">${living().map(p=>token(p,{click: V.myAlive&&p.pid!==V.me?`send({t:'vote',target:'${p.pid}'});SFX.vote()`:'', on:my===p.pid, count:tally[p.pid], who:(who[p.pid]||[]).join('، '), dis: V.myAlive&&p.pid===V.me})).join('')}</div></div>`;
+        <div class="table">${living().map(p=>token(p,{click: V.myAlive&&p.pid!==V.me?`send({t:'vote',target:'${p.pid}'});SFX.vote()`:'', on:my===p.pid, dng:true, count:tally[p.pid], who:(who[p.pid]||[]).join('، '), dis: V.myAlive&&p.pid===V.me})).join('')}</div></div>`;
     }
     if(r==='mayor' && V.myAlive && !V.mayorRevealed) act+=`<button class="gold full" style="margin-bottom:12px" onclick="mayorAsk()">اكشف كرتي قدّام الكل (صوتي يصير بـ3)</button>`;
   }
@@ -1111,7 +1248,7 @@ function pickCard(kind, title, cur, filter, hint, allowNone){
   const shown = chosen || cur;
   const done = cur && !chosen;
   return `<div class="card"><h3>${title}</h3>
-    <div class="table">${list.map(p=>token(p,{click:`pick('${kind}','${p.pid}')`, on: shown===p.pid})).join('')}</div>
+    <div class="table">${list.map(p=>token(p,{click:`pick('${kind}','${p.pid}')`, on: shown===p.pid, dng: ['kill','shot','revenge'].includes(kind)})).join('')}</div>
     ${hint?`<p class="mut" style="margin:10px 0 0">${hint}</p>`:''}
     <div class="row" style="margin-top:10px">
       ${allowNone?`<button class="${cur==='none'?'gold':''}" onclick="sel=null;send({t:'act',kind:'shot',target:'none'})">مش الليلة</button>`:''}
